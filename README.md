@@ -1,2 +1,5 @@
-# CTIF
-Cancer Transcriptomic Intelligence Framework
+# Cancer Transcriptomic Intelligence Framework
+
+This repository contains the analytic code for the Cancer Transcriptomic Intelligence Framework project. It applies a single unsupervised pipeline — consensus non-negative matrix factorisation — identically, and without cancer-specific tuning, to four TCGA carcinoma cohorts: breast (BRCA), colon (COAD), prostate (PRAD) and lung adenocarcinoma (LUAD), 2,395 patients in total. Because every step is uniform across cohorts and the factorisation rank is the only cohort-specific quantity, the resulting transcriptional programmes can be compared directly across cancers rather than as four separate subtyping exercises.
+
+The pipeline decomposes each cohort into a small set of transcriptional programmes, characterises them by gene signature and Hallmark enrichment, and tests them against clinical variables and survival endpoints. It then compares programmes across cohorts by gene overlap and enrichment similarity, separating a component shared by all four carcinomas from programmes private to each cancer's epithelial lineage. The programmes also recover each cancer's established subtype scheme without supervision, which the analysis treats as an internal control on the method.
