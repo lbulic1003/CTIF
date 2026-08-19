@@ -1,0 +1,2 @@
+variable	test	statistic	n	pval_raw	median_per_subtype	pval_fdr	significant_fdr_05
+age_at_initial_pathologic_diagnosis	kruskal_wallis	8.158297700892113	283	0.04285098475734982	{'Subtype_1': 70.5, 'Subtype_2': 63.0, 'Subtype_3': 63.0, 'Subtype_4': 67.0}	0.04285098475734982	True
