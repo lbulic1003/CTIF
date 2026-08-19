@@ -1,0 +1,5 @@
+endpoint	test	statistic	df	n	pval_raw	median_per_subtype	surv_5yr_per_subtype	pval_fdr	significant_fdr_05
+OS	multivariate_logrank	12.615050398735942	2	502	0.00182253808101318	{'Subtype_1': 1147.0, 'Subtype_2': 1498.0, 'Subtype_3': 1778.0}	{'Subtype_1': 0.328, 'Subtype_2': 0.467, 'Subtype_3': 0.448}	0.00729015232405272	True
+DSS	multivariate_logrank	7.359060966077754	2	467	0.025234820230311674	{'Subtype_1': 1492.0, 'Subtype_2': None, 'Subtype_3': 2681.0}	{'Subtype_1': 0.499, 'Subtype_2': 0.545, 'Subtype_3': 0.623}	0.04012272773321363	True
+DFI	multivariate_logrank	2.765466634933907	2	300	0.250891847925469	{'Subtype_1': 1893.0, 'Subtype_2': 2949.0, 'Subtype_3': 4812.0}	{'Subtype_1': 0.522, 'Subtype_2': 0.592, 'Subtype_3': 0.596}	0.250891847925469	False
+PFI	multivariate_logrank	7.006988802578203	2	502	0.030092045799910223	{'Subtype_1': 772.0, 'Subtype_2': 943.0, 'Subtype_3': 1378.0}	{'Subtype_1': 0.363, 'Subtype_2': 0.442, 'Subtype_3': 0.348}	0.04012272773321363	True
