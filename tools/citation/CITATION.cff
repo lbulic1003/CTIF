@@ -1,0 +1,38 @@
+# Software citation for the Cancer Transcriptomic Intelligence Framework (CTIF).
+# Before moving this file to the repository root, replace every FILL-IN value
+# (search for "FILL-IN") and delete the ones you can't fill yet.
+cff-version: 1.2.0
+message: "If you use this software or its derived programs, please cite it as below."
+type: software
+title: "Cancer Transcriptomic Intelligence Framework (CTIF)"
+abstract: >-
+  Consensus non-negative matrix factorization applied uniformly to four TCGA
+  carcinoma cohorts (BRCA, COAD, PRAD, LUAD; 2,395 patients), yielding fourteen
+  transcriptional programs with gene signatures, pathway enrichment, clinical
+  and survival associations, and a browser for projecting new samples onto them.
+authors:
+  - family-names: "Bulić"
+    given-names: "FILL-IN"
+    orcid: "https://orcid.org/FILL-IN"
+  # - family-names: "FILL-IN"
+  #   given-names: "FILL-IN"
+repository-code: "https://github.com/lbulic1003/CTIF"
+license: FILL-IN   # SPDX identifier, e.g. MIT, Apache-2.0, GPL-3.0-only — the repo has no LICENSE yet
+version: "1.0.0"
+date-released: "2026-12-05"
+keywords:
+  - cancer transcriptomics
+  - non-negative matrix factorization
+  - TCGA
+  - molecular subtypes
+  - pan-cancer
+# Once the paper is accepted, uncomment and fill this so citations point to it:
+# preferred-citation:
+#   type: article
+#   title: "FILL-IN"
+#   authors:
+#     - family-names: "Bulić"
+#       given-names: "FILL-IN"
+#   journal: "FILL-IN"
+#   year: FILL-IN
+#   doi: "FILL-IN"

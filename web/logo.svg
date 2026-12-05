@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 34" role="img" aria-label="Cancer Transcriptomic Intelligence Framework">
+  <title>Cancer Transcriptomic Intelligence Framework</title>
+  <desc>An expression matrix with one transcriptional programme factored out of it.</desc>
+  <g fill="#2a78d6">
+    <rect x="0"  y="0"  width="7" height="7" rx="2" opacity=".34"/>
+    <rect x="9"  y="0"  width="7" height="7" rx="2" opacity=".60"/>
+    <rect x="18" y="0"  width="7" height="7" rx="2" opacity=".88"/>
+    <rect x="0"  y="9"  width="7" height="7" rx="2" opacity=".74"/>
+    <rect x="9"  y="9"  width="7" height="7" rx="2" opacity=".34"/>
+    <rect x="18" y="9"  width="7" height="7" rx="2" opacity=".50"/>
+    <rect x="0"  y="18" width="7" height="7" rx="2" opacity=".50"/>
+    <rect x="9"  y="18" width="7" height="7" rx="2" opacity=".92"/>
+    <rect x="18" y="18" width="7" height="7" rx="2" opacity=".38"/>
+    <rect x="0"  y="27" width="7" height="7" rx="2" opacity=".88"/>
+    <rect x="9"  y="27" width="7" height="7" rx="2" opacity=".44"/>
+    <rect x="18" y="27" width="7" height="7" rx="2" opacity=".68"/>
+    <rect x="33" y="0"  width="7" height="34" rx="3.5"/>
+  </g>
+</svg>

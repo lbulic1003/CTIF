@@ -1,0 +1,13 @@
+# Netlify CLI state, written by `netlify link` / `netlify deploy`
+.netlify/
+
+# Downloaded TCGA matrices, rebuilt by core/notebooks/00_download_data.ipynb; too large for git
+core/data/
+
+# Python and Jupyter clutter
+__pycache__/
+.ipynb_checkpoints/
+
+# OS clutter
+.DS_Store
+Thumbs.db

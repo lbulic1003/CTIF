@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en-US" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cancer Transcriptomic Intelligence Framework</title>
+<meta name="description" content="Interactive explorer for fourteen transcriptional programs derived by consensus NMF across four TCGA carcinoma cohorts (BRCA, COAD, PRAD, LUAD; n = 2,395).">
+<link rel="stylesheet" href="./styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3.6' fill='%232a78d6'/><g fill='white'><rect x='2.5' y='2.9' width='3.1' height='3.1' rx='.9' opacity='.55'/><rect x='6.2' y='2.9' width='3.1' height='3.1' rx='.9' opacity='.9'/><rect x='2.5' y='6.6' width='3.1' height='3.1' rx='.9' opacity='.95'/><rect x='6.2' y='6.6' width='3.1' height='3.1' rx='.9' opacity='.5'/><rect x='2.5' y='10.3' width='3.1' height='3.1' rx='.9' opacity='.75'/><rect x='6.2' y='10.3' width='3.1' height='3.1' rx='.9' opacity='.95'/><rect x='10.4' y='2.9' width='3.1' height='10.5' rx='1.5'/></g></svg>">
+</head>
+<body class="viz-root">
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 34" focusable="false"><g fill="currentColor">
+            <rect x="0"  y="0"  width="7" height="7" rx="2" opacity=".34"/>
+            <rect x="9"  y="0"  width="7" height="7" rx="2" opacity=".60"/>
+            <rect x="18" y="0"  width="7" height="7" rx="2" opacity=".88"/>
+            <rect x="0"  y="9"  width="7" height="7" rx="2" opacity=".74"/>
+            <rect x="9"  y="9"  width="7" height="7" rx="2" opacity=".34"/>
+            <rect x="18" y="9"  width="7" height="7" rx="2" opacity=".50"/>
+            <rect x="0"  y="18" width="7" height="7" rx="2" opacity=".50"/>
+            <rect x="9"  y="18" width="7" height="7" rx="2" opacity=".92"/>
+            <rect x="18" y="18" width="7" height="7" rx="2" opacity=".38"/>
+            <rect x="0"  y="27" width="7" height="7" rx="2" opacity=".88"/>
+            <rect x="9"  y="27" width="7" height="7" rx="2" opacity=".44"/>
+            <rect x="18" y="27" width="7" height="7" rx="2" opacity=".68"/>
+            <rect x="33" y="0"  width="7" height="34" rx="3.5"/>
+          </g></svg>
+        </span>
+      <div>
+        <h1>Cancer Transcriptomic Intelligence Framework</h1>
+        <p class="brand-sub">Transcriptional programs derived from TCGA carcinomas</p>
+      </div>
+    </div>
+    <div class="head-tools">
+      <dl class="headstats" id="headstats"></dl>
+      <button id="theme" class="icon-btn" type="button" aria-label="Switch color theme" title="Switch color theme">
+        <span class="theme-ico" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <nav class="tabs wrap" aria-label="Sections">
+    <button class="tab" data-panel="atlas" aria-selected="true"><span class="lg">Program atlas</span><span class="sm">Atlas</span></button>
+    <button class="tab" data-panel="gene" aria-selected="false"><span class="lg">Gene lookup</span><span class="sm">Genes</span></button>
+    <button class="tab" data-panel="set" aria-selected="false"><span class="lg">Gene set</span><span class="sm">Set</span></button>
+    <button class="tab" data-panel="proj" aria-selected="false"><span class="lg">Projector</span><span class="sm">Project</span></button>
+    <button class="tab" data-panel="cross" aria-selected="false"><span class="lg">Cross-cancer</span><span class="sm">Compare</span></button>
+    <button class="tab" data-panel="pipe" aria-selected="false"><span class="lg">Pipeline</span><span class="sm">Pipeline</span></button>
+  </nav>
+</header>
+
+<div class="wrap"><p class="notice" role="note">
+  <strong>Research use only.</strong> These programs are derived from TCGA cohort data by
+  unsupervised factorization. Nothing here is a validated diagnostic, prognostic or clinical
+  decision aid, and it must not be used to guide patient care.
+</p></div>
+
+<p id="live" class="sr-only" role="status" aria-live="polite"></p>
+
+<main id="main" class="wrap">
+
+  <!-- ATLAS -->
+  <section id="panel-atlas" class="panel" aria-labelledby="h-atlas">
+    <div class="panel-head">
+      <h2 id="h-atlas">Program atlas</h2>
+      <p>Each cohort was factorized independently with the same untuned pipeline. Select a
+         program for its gene signature, Hallmark enrichment and clinical associations.</p>
+    </div>
+    <div class="filterbar" role="group" aria-label="Filter programs by cohort">
+      <span class="filter-label">Cohort</span>
+      <div class="chips" id="atlas-chips"></div>
+    </div>
+    <div id="atlas-grid" aria-busy="true"><div class="card-grid"><div class="card skel" aria-hidden="true"></div><div class="card skel" aria-hidden="true"></div><div class="card skel" aria-hidden="true"></div><div class="card skel" aria-hidden="true"></div><div class="card skel" aria-hidden="true"></div><div class="card skel" aria-hidden="true"></div><div class="card skel" aria-hidden="true"></div><div class="card skel" aria-hidden="true"></div></div></div>
+  </section>
+
+  <!-- GENE -->
+  <section id="panel-gene" class="panel" hidden aria-labelledby="h-gene">
+    <div class="panel-head">
+      <h2 id="h-gene">Gene lookup</h2>
+      <p>Where does one gene load across all <span data-n-programs>fourteen</span> programs? Genes are present only in
+         cohorts that retained them among their 1,500 most variable features.</p>
+    </div>
+    <div class="filterbar">
+      <label class="filter-label" for="gene-input">Gene symbol</label>
+      <div class="combo">
+        <input id="gene-input" type="search" autocomplete="off" spellcheck="false"
+               placeholder="ESR1, KRT5, MUC2…" aria-describedby="gene-hint"
+               role="combobox" aria-expanded="false" aria-controls="gene-listbox" aria-autocomplete="list">
+        <ul id="gene-listbox" class="listbox" role="listbox" hidden></ul>
+      </div>
+      <span id="gene-hint" class="hint"></span>
+    </div>
+    <div id="gene-out"></div>
+  </section>
+
+  <!-- GENE SET -->
+  <section id="panel-set" class="panel" hidden aria-labelledby="h-set">
+    <div class="panel-head">
+      <h2 id="h-set">Gene-set query</h2>
+      <p>Paste a gene list — differential-expression output, a signature, a pathway — and test it
+         for enrichment against each program. Hypergeometric test, Benjamini–Hochberg corrected
+         across all programs.</p>
+    </div>
+
+    <div class="setq">
+      <label class="sub" for="set-input">Your genes</label>
+      <textarea id="set-input" rows="5" spellcheck="false"
+        placeholder="ESR1, PGR, GATA3, FOXA1&#10;one per line, or comma / space / tab separated"></textarea>
+      <div class="setq-controls">
+        <button id="set-run" class="run-btn" type="button">Test enrichment</button>
+        <label class="setsize">Program set size
+          <select id="set-size">
+            <option value="50">top 50</option>
+            <option value="100" selected>top 100</option>
+            <option value="200">top 200</option>
+          </select>
+        </label>
+        <button id="set-clear" class="toggle-table" type="button">Clear</button>
+      </div>
+      <div class="examples">
+        <span class="filter-label">Try</span>
+        <div class="chips" id="set-examples"></div>
+      </div>
+    </div>
+
+    <div id="set-out"></div>
+  </section>
+
+  <!-- PROJECTOR -->
+  <section id="panel-proj" class="panel" hidden aria-labelledby="h-proj">
+    <div class="panel-head">
+      <h2 id="h-proj">Project your samples</h2>
+      <p>Upload an expression matrix and get each sample's loading on every program, the dominant
+         program, and where each loading falls in the TCGA cohort. Everything runs in your browser;
+         your data is not uploaded anywhere.</p>
+    </div>
+
+    <div class="projgrid">
+      <div class="projin">
+        <p class="sub">1 · Expression matrix</p>
+        <label class="drop" id="proj-drop">
+          <input type="file" id="proj-file" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values,text/plain">
+          <span class="drop-t">Choose a file or drop it here</span>
+          <span class="drop-s">CSV, TSV or TXT · genes as rows or columns, detected automatically</span>
+        </label>
+        <textarea id="proj-input" rows="6" spellcheck="false"
+          placeholder="…or paste a matrix here. First column (or header row) holds HGNC gene symbols."></textarea>
+        <div class="setq-controls">
+          <button id="proj-demo" class="toggle-table" type="button">Load demo samples</button>
+          <button id="proj-genes" class="toggle-table" type="button">Copy the genes this basis uses</button>
+          <button id="proj-clear" class="toggle-table" type="button">Clear</button>
+        </div>
+      </div>
+
+      <div class="projset">
+        <p class="sub">2 · Basis</p>
+        <div class="chips" id="proj-chips" role="group" aria-label="Cohort basis"></div>
+        <p class="hint" style="margin:8px 0 0">Pick the cohort matching your samples' tissue.
+           Projecting onto another tissue's programs returns numbers that mean nothing.</p>
+
+        <p class="sub" style="margin-top:18px"><label for="proj-scale">3 · Input scale</label></p>
+        <select id="proj-scale">
+          <option value="log2">log2(x + 1) — the scale the basis was learned on</option>
+          <option value="ln">natural log, ln(x + 1)</option>
+          <option value="log10">log10(x + 1)</option>
+          <option value="linear">linear counts or TPM — apply log2(x + 1)</option>
+        </select>
+        <p class="hint" id="proj-scale-hint" style="margin:8px 0 0">The basis was learned on UCSC Xena
+           TCGA log2(RSEM norm_count + 1). Other normalisations shift the scale; the batch check flags
+           large shifts but cannot correct them.</p>
+
+        <button id="proj-run" class="run-btn" type="button" style="margin-top:18px">Project samples</button>
+      </div>
+    </div>
+
+    <div id="proj-out" aria-live="polite"></div>
+
+    <div class="panel-block panelmode">
+      <p class="sub">Panel mode · 136-gene classifier — not available yet</p>
+      <p class="empty" style="margin:0">The repository holds the classifier's coefficients but not the
+         per-gene scaling it was trained with, nor its intercepts — and coefficients alone cannot be
+         applied to new samples. Once those are exported from the notebook, the panel classifier will
+         sit here alongside the projection.</p>
+    </div>
+  </section>
+
+  <!-- CROSS -->
+  <section id="panel-cross" class="panel" hidden aria-labelledby="h-cross">
+    <div class="panel-head">
+      <h2 id="h-cross">Cross-cancer comparison</h2>
+      <p>Programs compared pairwise across cohorts. Select any cell for the genes and
+         Hallmark terms the two programs share.</p>
+    </div>
+    <div class="filterbar" role="group" aria-label="Similarity metric">
+      <span class="filter-label">Metric</span>
+      <div class="chips" id="cross-chips">
+        <button class="chip" data-metric="jaccard" aria-pressed="true">Gene overlap</button>
+        <button class="chip" data-metric="cosine" aria-pressed="false">Pathway similarity</button>
+      </div>
+      <span class="hint" id="cross-hint"></span>
+    </div>
+    <div id="cross-out"></div>
+    <div id="recurrence-out"></div>
+  </section>
+
+  <!-- PIPELINE -->
+  <section id="panel-pipe" class="panel" hidden aria-labelledby="h-pipe">
+    <div class="panel-head">
+      <h2 id="h-pipe">How the programs were derived</h2>
+      <p>Every cohort went through the same seven steps with no per-cohort tuning. Select a stage
+         to see what it did, and a cohort to see it with that cohort's numbers.</p>
+    </div>
+    <div class="filterbar" role="group" aria-label="Cohort">
+      <span class="filter-label">Cohort</span>
+      <div class="chips" id="pipe-chips"></div>
+    </div>
+    <div class="pipecard">
+      <div class="piperail" id="pipe-rail"></div>
+      <div class="stagebox" id="pipe-detail" tabindex="-1"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p id="foot-prov"></p>
+    <p>Source code and analysis notebooks:
+       <a href="https://github.com/lbulic1003/CTIF">github.com/lbulic1003/CTIF</a>.
+       Expression data from <a href="https://xenabrowser.net/">UCSC Xena</a> (TCGA).
+       Hallmark gene sets from MSigDB (Hallmark 2020).</p>
+  </div>
+</footer>
+
+<div id="tip" class="tip" role="tooltip" aria-hidden="true"></div>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>

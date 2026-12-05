@@ -1,0 +1,22 @@
+# Netlify configuration for the Cancer Transcriptomic Intelligence Framework site.
+# The site is static: data/*.json is committed, baked by tools/build_data.py.
+# Nothing is compiled at deploy time, so builds are instant and cannot break.
+
+[build]
+  publish  = "web"
+  command  = ""
+
+# Long-lived caching for the baked data; it only changes when you re-run the baker
+# and commit, and Netlify serves a fresh copy on every deploy anyway.
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy        = "strict-origin-when-cross-origin"
+    X-Frame-Options        = "SAMEORIGIN"
+    Content-Security-Policy = "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'"

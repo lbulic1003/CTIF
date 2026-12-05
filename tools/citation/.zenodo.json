@@ -1,0 +1,14 @@
+{
+  "title": "Cancer Transcriptomic Intelligence Framework (CTIF)",
+  "upload_type": "software",
+  "description": "Consensus non-negative matrix factorization applied uniformly to four TCGA carcinoma cohorts (BRCA, COAD, PRAD, LUAD; 2,395 patients), yielding fourteen transcriptional programs with gene signatures, pathway enrichment, clinical and survival associations, and a browser for projecting new samples onto them.",
+  "creators": [
+    { "name": "Bulić, FILL-IN", "orcid": "FILL-IN" }
+  ],
+  "license": "FILL-IN",
+  "version": "1.0.0",
+  "keywords": ["cancer transcriptomics", "non-negative matrix factorization", "TCGA", "molecular subtypes", "pan-cancer"],
+  "related_identifiers": [
+    { "identifier": "https://github.com/lbulic1003/CTIF", "relation": "isSupplementTo", "resource_type": "software" }
+  ]
+}
