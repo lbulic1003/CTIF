@@ -1,0 +1,387 @@
+{
+ "meta": {
+  "date": "2026-12-07",
+  "folds": 5,
+  "runs_per_fold": 50,
+  "repeats": 5,
+  "seed": 42,
+  "sklearn": "1.9.1",
+  "method": "5-fold stratified CV; programs re-learned on training folds as in notebook 02, held-out patients projected by exact NNLS; panel refitted as in notebook 05"
+ },
+ "cohorts": {
+  "BRCA": {
+   "k": 4,
+   "n": 1097,
+   "genes": 1500,
+   "insample_agreement": 0.9061,
+   "heldout_agreement": 0.9098,
+   "heldout_balanced": 0.9278,
+   "program_cosine_min": 0.9988,
+   "program_cosine_median": 0.9997,
+   "program_cosine_min_by_program": [
+    0.9988,
+    0.9995,
+    0.9997,
+    0.9993
+   ],
+   "coverage": [
+    {
+     "fraction": 1.0,
+     "genes": 1500,
+     "stability": 1.0,
+     "stability_min": 1.0,
+     "agreement": 0.9097
+    },
+    {
+     "fraction": 0.75,
+     "genes": 1125,
+     "stability": 0.9863,
+     "stability_min": 0.9543,
+     "agreement": 0.9045
+    },
+    {
+     "fraction": 0.5,
+     "genes": 750,
+     "stability": 0.9776,
+     "stability_min": 0.9452,
+     "agreement": 0.903
+    },
+    {
+     "fraction": 0.25,
+     "genes": 375,
+     "stability": 0.9544,
+     "stability_min": 0.9087,
+     "agreement": 0.8935
+    },
+    {
+     "fraction": 0.1,
+     "genes": 150,
+     "stability": 0.9159,
+     "stability_min": 0.8904,
+     "agreement": 0.8746
+    }
+   ],
+   "panel": {
+    "C": 0.05,
+    "size_range": [
+     112,
+     125
+    ],
+    "heldout_accuracy": 0.9353,
+    "heldout_balanced": 0.9361,
+    "coverage": [
+     {
+      "fraction": 1.0,
+      "accuracy": 0.9352,
+      "accuracy_min": 0.9041
+     },
+     {
+      "fraction": 0.95,
+      "accuracy": 0.9287,
+      "accuracy_min": 0.8767
+     },
+     {
+      "fraction": 0.9,
+      "accuracy": 0.9329,
+      "accuracy_min": 0.8767
+     },
+     {
+      "fraction": 0.8,
+      "accuracy": 0.9217,
+      "accuracy_min": 0.8813
+     },
+     {
+      "fraction": 0.7,
+      "accuracy": 0.9159,
+      "accuracy_min": 0.8813
+     },
+     {
+      "fraction": 0.5,
+      "accuracy": 0.8898,
+      "accuracy_min": 0.8082
+     }
+    ]
+   }
+  },
+  "COAD": {
+   "k": 4,
+   "n": 286,
+   "genes": 1500,
+   "insample_agreement": 0.8986,
+   "heldout_agreement": 0.8916,
+   "heldout_balanced": 0.8992,
+   "program_cosine_min": 0.9955,
+   "program_cosine_median": 0.9988,
+   "program_cosine_min_by_program": [
+    0.9984,
+    0.9955,
+    0.9982,
+    0.9991
+   ],
+   "coverage": [
+    {
+     "fraction": 1.0,
+     "genes": 1500,
+     "stability": 1.0,
+     "stability_min": 1.0,
+     "agreement": 0.8918
+    },
+    {
+     "fraction": 0.75,
+     "genes": 1125,
+     "stability": 0.9846,
+     "stability_min": 0.9649,
+     "agreement": 0.8862
+    },
+    {
+     "fraction": 0.5,
+     "genes": 750,
+     "stability": 0.9727,
+     "stability_min": 0.9298,
+     "agreement": 0.8848
+    },
+    {
+     "fraction": 0.25,
+     "genes": 375,
+     "stability": 0.9364,
+     "stability_min": 0.8772,
+     "agreement": 0.8701
+    },
+    {
+     "fraction": 0.1,
+     "genes": 150,
+     "stability": 0.8979,
+     "stability_min": 0.8421,
+     "agreement": 0.8436
+    }
+   ],
+   "panel": {
+    "C": 0.1,
+    "size_range": [
+     77,
+     106
+    ],
+    "heldout_accuracy": 0.8776,
+    "heldout_balanced": 0.8759,
+    "coverage": [
+     {
+      "fraction": 1.0,
+      "accuracy": 0.8777,
+      "accuracy_min": 0.8421
+     },
+     {
+      "fraction": 0.95,
+      "accuracy": 0.8701,
+      "accuracy_min": 0.7759
+     },
+     {
+      "fraction": 0.9,
+      "accuracy": 0.8792,
+      "accuracy_min": 0.807
+     },
+     {
+      "fraction": 0.8,
+      "accuracy": 0.8624,
+      "accuracy_min": 0.7759
+     },
+     {
+      "fraction": 0.7,
+      "accuracy": 0.861,
+      "accuracy_min": 0.7931
+     },
+     {
+      "fraction": 0.5,
+      "accuracy": 0.8302,
+      "accuracy_min": 0.7544
+     }
+    ]
+   }
+  },
+  "PRAD": {
+   "k": 3,
+   "n": 497,
+   "genes": 1500,
+   "insample_agreement": 0.9316,
+   "heldout_agreement": 0.9256,
+   "heldout_balanced": 0.9336,
+   "program_cosine_min": 0.9991,
+   "program_cosine_median": 0.9996,
+   "program_cosine_min_by_program": [
+    0.9993,
+    0.9991,
+    0.9996
+   ],
+   "coverage": [
+    {
+     "fraction": 1.0,
+     "genes": 1500,
+     "stability": 1.0,
+     "stability_min": 1.0,
+     "agreement": 0.9255
+    },
+    {
+     "fraction": 0.75,
+     "genes": 1125,
+     "stability": 0.9823,
+     "stability_min": 0.9495,
+     "agreement": 0.9219
+    },
+    {
+     "fraction": 0.5,
+     "genes": 750,
+     "stability": 0.9654,
+     "stability_min": 0.93,
+     "agreement": 0.9167
+    },
+    {
+     "fraction": 0.25,
+     "genes": 375,
+     "stability": 0.9368,
+     "stability_min": 0.899,
+     "agreement": 0.901
+    },
+    {
+     "fraction": 0.1,
+     "genes": 150,
+     "stability": 0.9014,
+     "stability_min": 0.8687,
+     "agreement": 0.8748
+    }
+   ],
+   "panel": {
+    "C": 0.05,
+    "size_range": [
+     66,
+     77
+    ],
+    "heldout_accuracy": 0.9074,
+    "heldout_balanced": 0.9065,
+    "coverage": [
+     {
+      "fraction": 1.0,
+      "accuracy": 0.9074,
+      "accuracy_min": 0.8788
+     },
+     {
+      "fraction": 0.95,
+      "accuracy": 0.907,
+      "accuracy_min": 0.8687
+     },
+     {
+      "fraction": 0.9,
+      "accuracy": 0.895,
+      "accuracy_min": 0.8586
+     },
+     {
+      "fraction": 0.8,
+      "accuracy": 0.8929,
+      "accuracy_min": 0.8687
+     },
+     {
+      "fraction": 0.7,
+      "accuracy": 0.8901,
+      "accuracy_min": 0.8687
+     },
+     {
+      "fraction": 0.5,
+      "accuracy": 0.866,
+      "accuracy_min": 0.8283
+     }
+    ]
+   }
+  },
+  "LUAD": {
+   "k": 3,
+   "n": 515,
+   "genes": 1500,
+   "insample_agreement": 0.8738,
+   "heldout_agreement": 0.8777,
+   "heldout_balanced": 0.876,
+   "program_cosine_min": 0.9737,
+   "program_cosine_median": 0.9993,
+   "program_cosine_min_by_program": [
+    0.9737,
+    0.9772,
+    0.9915
+   ],
+   "coverage": [
+    {
+     "fraction": 1.0,
+     "genes": 1500,
+     "stability": 1.0,
+     "stability_min": 1.0,
+     "agreement": 0.8777
+    },
+    {
+     "fraction": 0.75,
+     "genes": 1125,
+     "stability": 0.9821,
+     "stability_min": 0.932,
+     "agreement": 0.873
+    },
+    {
+     "fraction": 0.5,
+     "genes": 750,
+     "stability": 0.9748,
+     "stability_min": 0.932,
+     "agreement": 0.8753
+    },
+    {
+     "fraction": 0.25,
+     "genes": 375,
+     "stability": 0.9449,
+     "stability_min": 0.8738,
+     "agreement": 0.866
+    },
+    {
+     "fraction": 0.1,
+     "genes": 150,
+     "stability": 0.9045,
+     "stability_min": 0.8544,
+     "agreement": 0.8466
+    }
+   ],
+   "panel": {
+    "C": 0.05,
+    "size_range": [
+     63,
+     73
+    ],
+    "heldout_accuracy": 0.9165,
+    "heldout_balanced": 0.9153,
+    "coverage": [
+     {
+      "fraction": 1.0,
+      "accuracy": 0.9165,
+      "accuracy_min": 0.8932
+     },
+     {
+      "fraction": 0.95,
+      "accuracy": 0.9091,
+      "accuracy_min": 0.8544
+     },
+     {
+      "fraction": 0.9,
+      "accuracy": 0.8986,
+      "accuracy_min": 0.8447
+     },
+     {
+      "fraction": 0.8,
+      "accuracy": 0.8897,
+      "accuracy_min": 0.8252
+     },
+     {
+      "fraction": 0.7,
+      "accuracy": 0.8781,
+      "accuracy_min": 0.8447
+     },
+     {
+      "fraction": 0.5,
+      "accuracy": 0.8621,
+      "accuracy_min": 0.7961
+     }
+    ]
+   }
+  }
+ }
+}

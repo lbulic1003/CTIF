@@ -32,6 +32,7 @@ tools/
   build_data.py regenerates web/data from the committed analysis outputs
   export_browser_reference.py   one-off export that switches on panel mode (see Projector)
   calibrate_projector.py        reproduces the Projector's thresholds
+  evaluate_projector.py         held-out accuracy of the Projector (see below)
   citation/     CITATION.cff and .zenodo.json with FILL-IN placeholders (see below)
 docs/portal.md  this file
 netlify.toml    publish = "web", no build command
@@ -308,6 +309,39 @@ Before the real export, the browser side was validated on a synthetic project wi
 panel probabilities match `predict_proba` to 5 × 10⁻⁷, every call matches, the fit R² matches SciPy,
 and the fit check fires on off-model input while staying quiet on in-distribution batches (it
 escalates only when poor fits clearly exceed the ~1% that chance produces).
+
+### Held-out accuracy
+
+`tools/evaluate_projector.py` (needs `core/data/`; about 5 minutes on two cores) measures how well the
+Projector does on patients the programs were not learned from, and writes
+`core/outputs/_projector_eval/accuracy.json`, which the baker includes. The Projector tab shows it under
+*How accurate is the projection?*, and the run checks quote it.
+
+Method: 5-fold cross-validation stratified by consensus subtype (seed 42). In each fold the programs are
+re-learned on the training patients exactly as notebook 02 learns them (50 NMF runs, random init,
+coordinate descent, Frobenius, seeds 42–91, aligned element-wise median) and matched to the published
+programs by cosine similarity; held-out patients are projected by exact NNLS, as in the browser. Gene
+coverage is tested by projecting the held-out patients with a random subset of genes (5 subsets per fold
+and level). The panel is refitted per fold as in notebook 05 and scored on held-out patients, with
+missing panel genes set to the training mean, as in the browser.
+
+Results (7 Dec 2026):
+
+| Cohort | Held-out: dominant = consensus | In-sample | Lowest program cosine | Panel, held-out | Call unchanged at 750 / 150 genes |
+|---|---|---|---|---|---|
+| BRCA | 91.0% | 90.6% | 0.999 | 93.5% | 97.8% / 91.6% |
+| COAD | 89.2% | 89.9% | 0.996 | 87.8% | 97.3% / 89.8% |
+| PRAD | 92.6% | 93.2% | 0.999 | 90.7% | 96.5% / 90.1% |
+| LUAD | 87.8% | 87.4% | 0.974 | 91.6% | 97.5% / 90.5% |
+
+Held-out agreement equals in-sample agreement, so the projection generalises to new TCGA patients;
+the ~7–12% disagreement is the share of patients whose consensus subtype differs from their largest
+program, which is a property of the subtypes rather than an error of projection. All patients are TCGA:
+this says nothing yet about other platforms or cohorts.
+
+**Panel cut-off, now calibrated.** The Projector makes no panel call below a share of panel genes
+present. That was a judgement (90%); it is now the smallest share at which every cohort's held-out
+accuracy stays within 3 points of the full panel (`PANEL_TOLERANCE` in `tools/build_data.py`): 80%.
 
 ### scikit-learn compatibility
 

@@ -662,3 +662,13 @@ table.dt td.num { font-variant-numeric: tabular-nums; }
   .mapcode.up { transform: translateY(-7px); }
   .maplab.dn { transform: translateY(7px); }
 }
+
+/* ---------- projector accuracy ---------- */
+#proj-acc .lead { margin: 0 0 12px; max-width: 86ch; line-height: 1.55; color: var(--text-primary); }
+#proj-acc .tablewrap { margin-bottom: 4px; }
+@media (max-width: 560px) {
+  #proj-acc .chart .axlab { font-size: 19px; }
+  #proj-acc .chart .axttl { font-size: 19px; }
+  #proj-acc .chart .kmark { font-size: 16px; }
+  #proj-acc .chart .dlab { font-size: 15px; }
+}

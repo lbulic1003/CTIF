@@ -208,7 +208,7 @@ function activateTab(panel) {
   const t = $(`.tab[data-panel="${panel}"]`);
   $("#live").textContent = t.querySelector(".lg").textContent + " panel";
   t.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
-  if (panel === "proj") loadProj().then(syncProjPanelNote).catch(() => {});
+  if (panel === "proj") loadProj().then(syncProjPanelNote).catch(e => console.error("projector data:", e));
 }
 
 function route(raw) {
@@ -1414,7 +1414,9 @@ async function loadProj() {
 }
 
 function syncProjPanelNote() {
-  if (PROJ) $(".panelmode").hidden = Object.values(PROJ.cohorts).every(c => c.panel);
+  if (!PROJ) return;
+  $(".panelmode").hidden = Object.values(PROJ.cohorts).every(c => c.panel);
+  if (PROJ.accuracy && !$("#proj-acc")) { const b = accuracyBlock(); if (b) $("#proj-out").after(b); }
 }
 
 /* ---- exact NNLS, k <= 4: enumerate supports (validated against scipy to 3e-14) ---- */
@@ -1652,7 +1654,11 @@ async function runProjection(text, opts = {}) {
   }
   checks.push({ s: matched.length < T.warn_genes ? "warn" : "pass", t: "Gene coverage",
     d: `${matched.length.toLocaleString("en-US")} of ${B.genes.length.toLocaleString("en-US")} basis genes matched (${Math.round(cover * 100)}%). `
-      + `Expected loading error about ±${errPct}% (95th percentile, in calibration with 20% noise and randomly missing genes).${clipped}` });
+      + `Expected loading error about ±${errPct}% (95th percentile, in calibration with 20% noise and randomly missing genes).`
+      + (() => { const st = expectedStability(projCohort, matched.length);
+                 return st == null || matched.length >= B.genes.length ? ""
+                   : ` In cross-validation, held-out TCGA patients with this many genes kept the dominant program they had with all genes ${st >= 0.995 ? "more than 99%" : Math.round(st * 100) + "%"} of the time.`; })()
+      + `${clipped}` });
 
   // project every sample
   const rows = [];
@@ -1678,7 +1684,7 @@ async function runProjection(text, opts = {}) {
         const v = panelVals.get(g)?.[s];
         if (Number.isFinite(v)) { z[i] = (v - Pm.mean[i]) / Pm.scale[i]; present++; }
       });
-      if (present >= Math.ceil(Pm.genes.length * PANEL_MIN)) {
+      if (present >= Math.ceil(Pm.genes.length * panelMin())) {
         const logit = Pm.coef.map((row, c) => row.reduce((acc, b, i) => acc + b * z[i], Pm.intercept[c]));
         const mx = Math.max(...logit), ex = logit.map(v => Math.exp(v - mx)), den = ex.reduce((a, b) => a + b, 0);
         const prob = ex.map(v => v / den);
@@ -1750,12 +1756,14 @@ async function runProjection(text, opts = {}) {
     const ok = done.filter(r => r.panel && !r.panel.tooFew);
     const pres = ok.length ? Math.min(...ok.map(r => r.panel.present)) : 0;
     if (!ok.length) checks.push({ s: "warn", t: "Panel classifier not applied",
-      d: `Fewer than ${Math.round(PANEL_MIN * 100)}% of the ${B.panel.genes.length} panel genes are present, so no panel call is made.` });
+      d: `Fewer than ${Math.round(panelMin() * 100)}% of the ${B.panel.genes.length} panel genes are present, so no panel call is made — below that, held-out accuracy drops by more than ${PANEL_TOLERANCE_PTS} points.` });
     else {
       const agree = ok.filter(r => r.panel.call === r.dom).length;
       checks.push({ s: "pass", t: "Panel classifier applied",
         d: `${ok.length} sample${ok.length === 1 ? "" : "s"} classified with the ${B.panel.genes.length}-gene panel`
-          + (pres < B.panel.genes.length ? ` (missing panel genes were set to the TCGA mean; at least ${pres} present per sample)` : "")
+          + (pres < B.panel.genes.length ? ` (missing panel genes were set to the TCGA mean; at least ${pres} present per sample`
+              + (() => { const a = expectedPanelAcc(projCohort, pres / B.panel.genes.length), f = PROJ.accuracy?.cohorts[projCohort]?.panel.heldout_accuracy;
+                         return a == null ? "" : `; held-out accuracy at this coverage ≈ ${Math.round(a * 100)}%, vs ${Math.round(f * 100)}% with the full panel`; })() + ")" : "")
           + `. The panel call matches the projection's dominant program in ${agree} of ${ok.length}.` });
     }
   }
@@ -1765,7 +1773,9 @@ async function runProjection(text, opts = {}) {
 }
 
 /* ---- rendering ---- */
-const PANEL_MIN = 0.9;   // judgement, not calibrated: below this share of panel genes, no panel call
+// below this share of panel genes, no panel call; calibrated in tools/evaluate_projector.py and baked
+// into projector.json (falls back to 0.9 if the evaluation hasn't been run)
+const panelMin = () => PROJ?.thresholds?.panel_min ?? 0.9;
 const STATUS = { pass: ["✓", "Pass"], warn: ["!", "Check"], fail: ["✕", "Stopped"] };
 
 function renderProjFail(msg) {
@@ -1962,6 +1972,141 @@ function demoMatrix() {
   projDemoTruth = B.demo_w.map(w => w.indexOf(Math.max(...w)));
   return lines.join("\n");
 }
+
+/* ---- held-out accuracy (tools/evaluate_projector.py) ---- */
+const pct1 = v => `${(v * 100).toFixed(1)}%`;
+const pct0 = v => `${Math.round(v * 100)}%`;
+
+// linear interpolation over [{x, y}] sorted by x, clamped at the ends
+function interp(pts, x) {
+  if (x <= pts[0].x) return pts[0].y;
+  for (let i = 1; i < pts.length; i++)
+    if (x <= pts[i].x) { const a = pts[i - 1], b = pts[i]; return a.y + (b.y - a.y) * (x - a.x) / (b.x - a.x); }
+  return pts[pts.length - 1].y;
+}
+function expectedStability(cohort, nGenes) {
+  const r = PROJ.accuracy?.cohorts[cohort]; if (!r) return null;
+  return interp([...r.coverage].sort((a, b) => a.genes - b.genes).map(c => ({ x: c.genes, y: c.stability })), nGenes);
+}
+function expectedPanelAcc(cohort, frac) {
+  const r = PROJ.accuracy?.cohorts[cohort]; if (!r) return null;
+  return interp([...r.panel.coverage].sort((a, b) => a.fraction - b.fraction).map(c => ({ x: c.fraction, y: c.accuracy })), frac);
+}
+
+function coverageChart(A, cs) {
+  const W = 660, H = 290, m = { t: 18, r: 70, b: 44, l: 52 };
+  const iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const gmax = Math.max(...cs.flatMap(c => A.cohorts[c].coverage.map(x => x.genes)));
+  const X = g => m.l + (g / gmax) * iw;
+  const y0 = 0.8, Y = v => m.t + (1 - (v - y0) / (1 - y0)) * ih;
+  const g = [];
+  for (let t = y0; t <= 1.0001; t += 0.05) {
+    g.push(sv("line", { x1: m.l, x2: m.l + iw, y1: Y(t), y2: Y(t), class: "gridline" }));
+    g.push(sv("text", { x: m.l - 9, y: Y(t) + 4, class: "axlab", "text-anchor": "end" }, pct0(t)));
+  }
+  const xs = A.cohorts[cs[0]].coverage.map(x => x.genes).sort((a, b) => a - b);
+  xs.forEach(v => g.push(sv("text", { x: X(v), y: m.t + ih + 20, class: "axlab", "text-anchor": "middle" }, nf(v))));
+  g.push(sv("text", { x: m.l + iw / 2, y: H - 4, class: "axttl", "text-anchor": "middle" }, "basis genes present (of 1,500)"));
+  // the Projector's own gene thresholds
+  [[PROJ.thresholds.min_genes, "minimum"], [PROJ.thresholds.warn_genes, "warning below"]].forEach(([v, lab]) => {
+    g.push(sv("line", { x1: X(v), x2: X(v), y1: m.t, y2: m.t + ih, class: "krule auto" }));
+    g.push(sv("text", { x: X(v) + 4, y: m.t + 10, class: "kmark" }, lab));
+  });
+  const ends = [];
+  cs.forEach(c => {
+    const pts = [...A.cohorts[c].coverage].sort((a, b) => a.genes - b.genes).map(x => [X(x.genes), Y(x.stability)]);
+    g.push(sv("polyline", { points: pts.map(p => p.join(",")).join(" "), fill: "none", stroke: CVAR[c],
+      "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+    pts.forEach(([px, py]) => g.push(sv("circle", { cx: px, cy: py, r: 4.5, fill: CVAR[c], stroke: "var(--surface-1)", "stroke-width": 2 })));
+    ends.push({ c, y: pts[0][1], x: pts[0][0] });
+  });
+  // direct labels in the empty band left of the first point (where the lines are furthest apart),
+  // nudged apart so they never overlap, centred on the cluster; text in ink, color on the dot
+  ends.sort((a, b) => a.y - b.y);
+  const gap = 17, mid = ends.reduce((s, e) => s + e.y, 0) / ends.length;
+  ends.forEach((e, i) => { e.ly = mid + (i - (ends.length - 1) / 2) * gap; });
+  ends.forEach(e => {
+    g.push(sv("text", { x: e.x - 22, y: e.ly + 4, class: "sline dlab", "text-anchor": "end", fill: "var(--text-primary)" }, e.c));
+    g.push(sv("circle", { cx: e.x - 14, cy: e.ly, r: 3.5, fill: CVAR[e.c] }));
+  });
+  // hover bands
+  xs.forEach((v, i) => {
+    const lo = i ? (X(xs[i - 1]) + X(v)) / 2 : m.l, hi = i < xs.length - 1 ? (X(v) + X(xs[i + 1])) / 2 : m.l + iw;
+    const band = sv("rect", { x: lo, y: m.t, width: hi - lo, height: ih, fill: "transparent", class: "hband" });
+    bindTip(band, `<b>${nf(v)} genes</b>` + cs.map(c => {
+      const r = A.cohorts[c].coverage.find(x => x.genes === v);
+      return `<br><span class="k">${c}</span> ${pct1(r.stability)} unchanged · ${pct1(r.agreement)} = subtype`;
+    }).join(""));
+    g.push(band);
+  });
+  return el("figure", { class: "chartwrap" }, [
+    el("div", { class: "legend" }, cs.map(c => el("span", {}, [el("b", { style: `background:${CVAR[c]}` }), c]))),
+    sv("svg", { viewBox: `0 0 ${W} ${H}`, class: "chart", role: "img",
+      "aria-label": "Share of held-out TCGA patients whose dominant program is unchanged when only some basis genes are present, by cohort" }, g)
+  ]);
+}
+
+function accuracyBlock() {
+  const A = PROJ?.accuracy; if (!A) return null;
+  const cs = COHORTS.filter(c => A.cohorts[c]);
+  const R = c => A.cohorts[c];
+  const lo = (f) => Math.min(...cs.map(c => f(R(c)))), hi = (f) => Math.max(...cs.map(c => f(R(c))));
+  const cov750 = r => r.coverage.find(x => x.genes === 750)?.stability;
+  const summary = [
+    { h: "Cohort", get: c => c },
+    { h: "Patients", num: true, get: c => nf(R(c).n) },
+    { h: "Held-out: dominant program = consensus subtype", num: true, get: c => pct1(R(c).heldout_agreement) },
+    { h: "Same, in-sample", num: true, get: c => pct1(R(c).insample_agreement) },
+    { h: "Programs re-learned (lowest cosine)", num: true, get: c => R(c).program_cosine_min.toFixed(3) },
+    { h: "Held-out panel accuracy", num: true, get: c => pct1(R(c).panel.heldout_accuracy) }
+  ];
+  const tbl = el("div", { class: "tablewrap" }, [el("table", { class: "dt" }, [
+    el("thead", {}, [el("tr", {}, summary.map(c => el("th", { text: c.h })))]),
+    el("tbody", {}, cs.map(c => el("tr", {}, summary.map(s => el("td", { class: s.num ? "num" : "", text: s.get(c) })))))
+  ])]);
+  const covRows = cs.flatMap(c => R(c).coverage.map(x => ({ c, ...x })));
+  const panRows = cs.flatMap(c => R(c).panel.coverage.map(x => ({ c, ...x })));
+  return el("div", { class: "panel-block", id: "proj-acc" }, [
+    el("p", { class: "sub", text: "How accurate is the projection?" }),
+    el("p", { class: "lead", text:
+      `In ${A.meta.folds}-fold cross-validation, the programs were re-learned without a fifth of the patients — `
+      + `${A.meta.runs_per_fold} NMF runs per fold, exactly as in the original analysis — and the held-out patients `
+      + `were then projected the way this tool projects your samples. Their dominant program matched their consensus `
+      + `subtype in ${pct0(lo(r => r.heldout_agreement))}–${pct0(hi(r => r.heldout_agreement))} of patients, `
+      + `as often as for patients the programs were learned from, and every program re-emerged in every fold `
+      + `(cosine similarity ≥ ${lo(r => r.program_cosine_min).toFixed(2)}).` }),
+    tbl,
+    el("p", { class: "sub", style: "margin-top:18px", text: "Missing genes" }),
+    el("p", { class: "lead", text:
+      `With half the basis genes missing (750 of 1,500), ${pct0(lo(cov750))}–${pct0(hi(cov750))} of held-out patients keep `
+      + `the same dominant program as with all genes; at the 150-gene minimum, ${pct0(lo(r => r.coverage.at(-1).stability))}–`
+      + `${pct0(hi(r => r.coverage.at(-1).stability))}. Genes were removed at random; a platform that systematically lacks `
+      + `particular genes can do worse.` }),
+    coverageChart(A, cs),
+    tableTwin([
+      { h: "Cohort", get: r => r.c }, { h: "Genes present", num: true, get: r => r.genes },
+      { h: "Call unchanged (mean)", num: true, get: r => pct1(r.stability) },
+      { h: "Call unchanged (worst fold)", num: true, get: r => pct1(r.stability_min) },
+      { h: "Call = consensus subtype", num: true, get: r => pct1(r.agreement) }
+    ], covRows, "table", "projector_gene_coverage_accuracy"),
+    el("p", { class: "sub", style: "margin-top:18px", text: "Panel classifier" }),
+    el("p", { class: "lead", text:
+      `Refitted on the training folds as in the original analysis, the sparse panel classified held-out patients with `
+      + `${pct0(lo(r => r.panel.heldout_accuracy))}–${pct0(hi(r => r.panel.heldout_accuracy))} accuracy. Missing panel genes are `
+      + `set to the TCGA mean; with ${pct0(PROJ.thresholds.panel_min)} of the panel present, held-out accuracy stays within `
+      + `${Math.round(PANEL_TOLERANCE_PTS)} points of the full panel in every cohort, so below that the tool makes no panel call.` }),
+    tableTwin([
+      { h: "Cohort", get: r => r.c }, { h: "Panel genes present", num: true, get: r => pct0(r.fraction) },
+      { h: "Accuracy (mean)", num: true, get: r => pct1(r.accuracy) },
+      { h: "Accuracy (worst fold)", num: true, get: r => pct1(r.accuracy_min) }
+    ], panRows, "table", "projector_panel_coverage_accuracy"),
+    el("p", { class: "empty", style: "margin-top:10px", text:
+      `Reproduce with tools/evaluate_projector.py (seed ${A.meta.seed}, ${A.meta.repeats} random gene subsets per fold and level; `
+      + `run ${A.meta.date}). All patients are TCGA; this measures how well the projection generalizes to new patients `
+      + `from the same kind of data, not to other platforms or cohorts.` })
+  ]);
+}
+const PANEL_TOLERANCE_PTS = 3;   // mirrors PANEL_TOLERANCE in tools/build_data.py
 
 function renderProjector() {
   const chips = $("#proj-chips");

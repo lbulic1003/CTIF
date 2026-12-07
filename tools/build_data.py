@@ -260,6 +260,7 @@ PROJ_THRESHOLDS = {
     "batch_scale_lo": 0.80,  # batch median total loading vs TCGA median
     "batch_scale_hi": 1.25,
 }
+PANEL_TOLERANCE = 0.03     # accuracy points a partial panel may lose before no call is made
 # coverage fraction -> 95th-percentile worst-cohort max relative loading error,
 # at 20% multiplicative noise with randomly missing genes
 PROJ_ERROR_CURVE = [[1.0, .059], [.8, .065], [.6, .075], [.5, .077], [.4, .088],
@@ -300,6 +301,23 @@ def build_projector(out_dir: Path, dest: Path) -> dict:
             out["cohorts"][c]["panel"] = {k: r[k] for k in
                                           ("classes", "genes", "mean", "scale", "coef", "intercept")}
             out["cohorts"][c]["fit_q"] = r["fit_r2_q"]
+    # held-out accuracy, present only after tools/evaluate_projector.py has been run on the TCGA data
+    acc_path = out_dir / "_projector_eval" / "accuracy.json"
+    if acc_path.exists():
+        acc = json.loads(acc_path.read_text())
+        out["accuracy"] = acc
+        # Panel cut-off, calibrated: the smallest share of panel genes at which every cohort's
+        # held-out accuracy stays within PANEL_TOLERANCE of its accuracy with the full panel.
+        fracs = sorted({x["fraction"] for r in acc["cohorts"].values() for x in r["panel"]["coverage"]})
+        ok = [f for f in fracs if all(
+            next(x for x in r["panel"]["coverage"] if x["fraction"] == f)["accuracy"]
+            >= r["panel"]["heldout_accuracy"] - PANEL_TOLERANCE for r in acc["cohorts"].values())]
+        # require every larger fraction to pass too, so the cut-off is a clean threshold
+        cut = 1.0
+        for f in sorted(fracs, reverse=True):
+            if f in ok: cut = f
+            else: break
+        out["thresholds"] = {**out["thresholds"], "panel_min": cut}
     (dest / "projector.json").write_text(json.dumps(out, separators=(",", ":")))
     return out
 
