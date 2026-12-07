@@ -20,6 +20,7 @@ import argparse, inspect, json
 from pathlib import Path
 import numpy as np, pandas as pd
 from scipy.optimize import nnls
+import sklearn
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
@@ -34,6 +35,7 @@ def discover_cohorts(outputs):
     found = sorted(p.name for p in Path(outputs).iterdir()
                    if p.is_dir() and not p.name.startswith((".", "_")) and (p / "subtypes.tsv").exists())
     return [c for c in COHORT_ORDER if c in found] + [c for c in found if c not in COHORT_ORDER]
+sklearn_version = tuple(int(x) for x in sklearn.__version__.split(".")[:2])
 SEED = 42                      # as in 05_predictive.ipynb
 
 
@@ -42,9 +44,16 @@ def l1_logistic(C):
     `multi_class` was removed in recent releases, where multinomial is already the
     default for multiclass problems; the coefficient check below is what proves
     the refit is the same model either way."""
-    kw = dict(penalty="l1", C=C, solver="saga", class_weight="balanced",
+    kw = dict(C=C, solver="saga", class_weight="balanced",
               max_iter=5000, tol=1e-3, random_state=SEED)
-    if "multi_class" in inspect.signature(LogisticRegression).parameters:
+    params = inspect.signature(LogisticRegression).parameters
+    # scikit-learn 1.8 deprecated `penalty` in favour of `l1_ratio` (removed in 1.10);
+    # l1_ratio=1 is the same pure-L1 objective
+    if sklearn_version >= (1, 8):
+        kw["l1_ratio"] = 1.0
+    else:
+        kw["penalty"] = "l1"
+    if "multi_class" in params:
         kw["multi_class"] = "multinomial"
     return LogisticRegression(**kw)
 

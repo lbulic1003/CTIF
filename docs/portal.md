@@ -271,9 +271,10 @@ missing genes; real missingness may not be random.
 
 Sample identifiers from uploaded files are always escaped before display.
 
-### Panel mode and the tissue-fit check — waiting on one export
+### Panel mode and the tissue-fit check
 
-Both need numbers that only exist where the TCGA input matrices live:
+Both are live (since 7 December 2026). They need numbers that only exist where the TCGA input
+matrices live, exported once into `core/outputs/<COHORT>/browser_reference.json`:
 
 - **Panel mode** needs the classifier's StandardScaler means and SDs and its intercepts.
   `classifier_gene_panel.tsv` holds only coefficients, which can't be applied to new samples alone.
@@ -281,7 +282,8 @@ Both need numbers that only exist where the TCGA input matrices live:
   projected onto *H*, so the tool can tell when uploaded samples fit worse than 99% of real tumors —
   its guard against samples from the wrong tissue.
 
-Run once, from the repository root, on the machine with `core/data/` (the downloaded TCGA matrices, which are not committed):
+To regenerate them (e.g. after adding a cohort), run from the repository root on a machine with
+`core/data/<COHORT>/nmf_input.tsv` (produced by notebook 01; not committed):
 
 ```bash
 python tools/export_browser_reference.py     # default --project core
@@ -291,10 +293,18 @@ python tools/build_data.py
 The export refits the panel classifier exactly as notebook 05 does and **refuses to write anything
 unless the refit reproduces the committed `classifier_gene_panel.tsv`** — so the browser model is
 provably the published one. It is all-or-nothing across cohorts. Once the reference files exist,
-the baker includes them and the Projector shows panel calls and the fit check on its own; until
-then it shows a note instead.
+the baker includes them and the Projector shows panel calls and the fit check on its own; a cohort
+without one shows a note instead.
 
-The browser side was validated against scikit-learn on a synthetic project with the real layout:
+The committed export reproduced all four published panels (BRCA 136, COAD 102, PRAD 89, LUAD 80
+genes). Median TCGA fit R²: BRCA 0.885, COAD 0.905, PRAD 0.926, LUAD 0.872.
+
+On real data, 60 TCGA samples per cohort uploaded through the Projector gave panel probabilities
+identical to the exported model in Python (to 5 × 10⁻⁷, the CSV's rounding), the same call for every
+sample, and passed every input check. These are training samples, so their agreement with the
+consensus subtypes (95–100%) says the browser reproduces the model, not how well it generalises.
+
+Before the real export, the browser side was validated on a synthetic project with the real layout:
 panel probabilities match `predict_proba` to 5 × 10⁻⁷, every call matches, the fit R² matches SciPy,
 and the fit check fires on off-model input while staying quiet on in-distribution batches (it
 escalates only when poor fits clearly exceed the ~1% that chance produces).
@@ -304,7 +314,9 @@ escalates only when poor fits clearly exceed the ~1% that chance produces).
 Notebook 05 passes `multi_class="multinomial"` to `LogisticRegression`. scikit-learn has since
 removed that argument (multinomial is now the default for multiclass), so the notebook will fail on
 a current install. The export script builds its arguments from whatever the installed version
-accepts; its coefficient check is what guarantees the model is unchanged.
+accepts — `multi_class` only where it still exists, and `l1_ratio=1` instead of the deprecated
+`penalty="l1"` from scikit-learn 1.8 on (byte-identical output under 1.9.1). Its coefficient check is
+what guarantees the model is unchanged.
 
 
 ## Deep links
