@@ -339,6 +339,11 @@ the ~7–12% disagreement is the share of patients whose consensus subtype diffe
 program, which is a property of the subtypes rather than an error of projection. All patients are TCGA:
 this says nothing yet about other platforms or cohorts.
 
+Two small sources of optimism, both inherited from the original analysis rather than added here: the
+consensus subtypes that held-out patients are scored against were derived from all patients, and the
+panel's regularisation strength C was chosen (from three values) by cross-validation on all patients.
+Neither uses a held-out patient's expression to learn the programs or the panel weights.
+
 **Panel cut-off, now calibrated.** The Projector makes no panel call below a share of panel genes
 present. That was a judgement (90%); it is now the smallest share at which every cohort's held-out
 accuracy stays within 3 points of the full panel (`PANEL_TOLERANCE` in `tools/build_data.py`): 80%.

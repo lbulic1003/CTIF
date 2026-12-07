@@ -1756,7 +1756,7 @@ async function runProjection(text, opts = {}) {
     const ok = done.filter(r => r.panel && !r.panel.tooFew);
     const pres = ok.length ? Math.min(...ok.map(r => r.panel.present)) : 0;
     if (!ok.length) checks.push({ s: "warn", t: "Panel classifier not applied",
-      d: `Fewer than ${Math.round(panelMin() * 100)}% of the ${B.panel.genes.length} panel genes are present, so no panel call is made — below that, held-out accuracy drops by more than ${PANEL_TOLERANCE_PTS} points.` });
+      d: `Fewer than ${Math.round(panelMin() * 100)}% of the ${B.panel.genes.length} panel genes are present, so no panel call is made${PROJ.thresholds.panel_tolerance != null ? ` — below that, held-out accuracy drops by more than ${Math.round(PROJ.thresholds.panel_tolerance * 100)} points` : ""}.` });
     else {
       const agree = ok.filter(r => r.panel.call === r.dom).length;
       checks.push({ s: "pass", t: "Panel classifier applied",
@@ -2035,7 +2035,7 @@ function coverageChart(A, cs) {
     const band = sv("rect", { x: lo, y: m.t, width: hi - lo, height: ih, fill: "transparent", class: "hband" });
     bindTip(band, `<b>${nf(v)} genes</b>` + cs.map(c => {
       const r = A.cohorts[c].coverage.find(x => x.genes === v);
-      return `<br><span class="k">${c}</span> ${pct1(r.stability)} unchanged · ${pct1(r.agreement)} = subtype`;
+      return r ? `<br><span class="k">${c}</span> ${pct1(r.stability)} unchanged · ${pct1(r.agreement)} = subtype` : "";
     }).join(""));
     g.push(band);
   });
@@ -2051,7 +2051,11 @@ function accuracyBlock() {
   const cs = COHORTS.filter(c => A.cohorts[c]);
   const R = c => A.cohorts[c];
   const lo = (f) => Math.min(...cs.map(c => f(R(c)))), hi = (f) => Math.max(...cs.map(c => f(R(c))));
-  const cov750 = r => r.coverage.find(x => x.genes === 750)?.stability;
+  const T = PROJ.thresholds;
+  const stabAt = (r, n) => interp([...r.coverage].sort((a, b) => a.genes - b.genes).map(x => ({ x: x.genes, y: x.stability })), n);
+  const covWarn = r => stabAt(r, T.warn_genes), covMin = r => stabAt(r, T.min_genes);
+  const gapPts = hi(r => Math.abs(r.heldout_agreement - r.insample_agreement)) * 100;
+  const floor2 = v => (Math.floor(v * 100) / 100).toFixed(2);
   const summary = [
     { h: "Cohort", get: c => c },
     { h: "Patients", num: true, get: c => nf(R(c).n) },
@@ -2073,20 +2077,20 @@ function accuracyBlock() {
       + `${A.meta.runs_per_fold} NMF runs per fold, exactly as in the original analysis — and the held-out patients `
       + `were then projected the way this tool projects your samples. Their dominant program matched their consensus `
       + `subtype in ${pct0(lo(r => r.heldout_agreement))}–${pct0(hi(r => r.heldout_agreement))} of patients, `
-      + `as often as for patients the programs were learned from, and every program re-emerged in every fold `
-      + `(cosine similarity ≥ ${lo(r => r.program_cosine_min).toFixed(2)}).` }),
+      + `within ${gapPts < 1 ? "a point" : Math.ceil(gapPts) + " points"} of the rate for patients the programs were learned from, `
+      + `and every program re-emerged in every fold (cosine similarity ≥ ${floor2(lo(r => r.program_cosine_min))}).` }),
     tbl,
     el("p", { class: "sub", style: "margin-top:18px", text: "Missing genes" }),
     el("p", { class: "lead", text:
-      `With half the basis genes missing (750 of 1,500), ${pct0(lo(cov750))}–${pct0(hi(cov750))} of held-out patients keep `
-      + `the same dominant program as with all genes; at the 150-gene minimum, ${pct0(lo(r => r.coverage.at(-1).stability))}–`
-      + `${pct0(hi(r => r.coverage.at(-1).stability))}. Genes were removed at random; a platform that systematically lacks `
+      `With ${nf(T.warn_genes)} basis genes present (the level below which the tool warns), ${pct0(lo(covWarn))}–${pct0(hi(covWarn))} of held-out patients keep `
+      + `the same dominant program as with all genes; at the ${nf(T.min_genes)}-gene minimum, ${pct0(lo(covMin))}–`
+      + `${pct0(hi(covMin))}. Genes were removed at random; a platform that systematically lacks `
       + `particular genes can do worse.` }),
     coverageChart(A, cs),
     tableTwin([
       { h: "Cohort", get: r => r.c }, { h: "Genes present", num: true, get: r => r.genes },
       { h: "Call unchanged (mean)", num: true, get: r => pct1(r.stability) },
-      { h: "Call unchanged (worst fold)", num: true, get: r => pct1(r.stability_min) },
+      { h: "Call unchanged (lowest single run)", num: true, get: r => pct1(r.stability_min) },
       { h: "Call = consensus subtype", num: true, get: r => pct1(r.agreement) }
     ], covRows, "table", "projector_gene_coverage_accuracy"),
     el("p", { class: "sub", style: "margin-top:18px", text: "Panel classifier" }),
@@ -2094,11 +2098,11 @@ function accuracyBlock() {
       `Refitted on the training folds as in the original analysis, the sparse panel classified held-out patients with `
       + `${pct0(lo(r => r.panel.heldout_accuracy))}–${pct0(hi(r => r.panel.heldout_accuracy))} accuracy. Missing panel genes are `
       + `set to the TCGA mean; with ${pct0(PROJ.thresholds.panel_min)} of the panel present, held-out accuracy stays within `
-      + `${Math.round(PANEL_TOLERANCE_PTS)} points of the full panel in every cohort, so below that the tool makes no panel call.` }),
+      + `${Math.round((PROJ.thresholds.panel_tolerance ?? 0.03) * 100)} points of the full panel in every cohort, so below that the tool makes no panel call.` }),
     tableTwin([
       { h: "Cohort", get: r => r.c }, { h: "Panel genes present", num: true, get: r => pct0(r.fraction) },
       { h: "Accuracy (mean)", num: true, get: r => pct1(r.accuracy) },
-      { h: "Accuracy (worst fold)", num: true, get: r => pct1(r.accuracy_min) }
+      { h: "Accuracy (lowest single run)", num: true, get: r => pct1(r.accuracy_min) }
     ], panRows, "table", "projector_panel_coverage_accuracy"),
     el("p", { class: "empty", style: "margin-top:10px", text:
       `Reproduce with tools/evaluate_projector.py (seed ${A.meta.seed}, ${A.meta.repeats} random gene subsets per fold and level; `
@@ -2106,7 +2110,6 @@ function accuracyBlock() {
       + `from the same kind of data, not to other platforms or cohorts.` })
   ]);
 }
-const PANEL_TOLERANCE_PTS = 3;   // mirrors PANEL_TOLERANCE in tools/build_data.py
 
 function renderProjector() {
   const chips = $("#proj-chips");

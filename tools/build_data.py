@@ -317,7 +317,7 @@ def build_projector(out_dir: Path, dest: Path) -> dict:
         for f in sorted(fracs, reverse=True):
             if f in ok: cut = f
             else: break
-        out["thresholds"] = {**out["thresholds"], "panel_min": cut}
+        out["thresholds"] = {**out["thresholds"], "panel_min": cut, "panel_tolerance": PANEL_TOLERANCE}
     (dest / "projector.json").write_text(json.dumps(out, separators=(",", ":")))
     return out
 
