@@ -1,0 +1,15 @@
+factor_id	label	term	fdr_original	overlap_original	fdr_minus_androgen_response	overlap_minus_androgen_response	fdr_minus_hits_from_other_cohorts	overlap_minus_hits_from_other_cohorts	sig_original	sig_minus_androgen_response	sig_minus_hits_from_other_cohorts
+BRCA_Factor_3	luminal/ER	Estrogen Response Early	3.4176733792641143e-16	23/42	3.4176733792641143e-16	23/42	4.4426303058223323e-10	15/28	True	True	True
+BRCA_Factor_3	luminal/ER	Estrogen Response Late	8.49218478810244e-12	21/51	8.49218478810244e-12	21/51	0.00016332738039214753	10/30	True	True	True
+BRCA_Factor_4	stromal/adipose/immune	Estrogen Response Early	0.0190984702186928	9/42	0.0190984702186928	9/42	0.6110324886216271	3/28	True	True	False
+BRCA_Factor_4	stromal/adipose/immune	Estrogen Response Late	0.010098379081139836	11/51	0.010098379081139836	11/51	1.0	1/30	True	True	False
+COAD_Factor_1	inflammatory/secretory	Estrogen Response Early	0.03310757542509156	6/23	0.02584852680692419	6/22	0.2879859234331728	2/10	True	True	False
+COAD_Factor_1	inflammatory/secretory	Estrogen Response Late	0.20986061952335233	5/33	0.1826017011131244	5/31	0.2820145748556598	3/19	False	False	False
+PRAD_Factor_1	ERG-fusion luminal	Estrogen Response Early	0.27357528750432847	4/19	0.6225122931176339	3/18	0.15779449481095634	3/8	False	False	False
+PRAD_Factor_1	ERG-fusion luminal	Estrogen Response Late	0.0077584254978168695	9/34	0.026845418414163717	8/32	0.22733793316447598	4/18	True	True	False
+PRAD_Factor_2	basal/AR-low	Estrogen Response Early	0.0013565621303081512	7/19	0.006007754569238654	6/18	0.008734738132248699	4/8	True	True	True
+PRAD_Factor_2	basal/AR-low	Estrogen Response Late	2.1256255701581e-05	12/34	8.821760025130824e-05	11/32	0.008010339425651538	6/18	True	True	True
+PRAD_Factor_3	AR-luminal ERG-neg	Estrogen Response Early	0.05394785439002872	5/19	0.15155862210965065	4/18	0.31245399343145885	2/8	False	False	False
+PRAD_Factor_3	AR-luminal ERG-neg	Estrogen Response Late	0.024298451089499486	8/34	0.043986237250522066	7/32	0.1818703465315808	4/18	True	True	False
+LUAD_Factor_2	hepatoid/mucinous	Estrogen Response Early	0.00022292730534046487	8/18	0.00022292730534046487	8/18	0.8486099236928718	1/6	True	True	False
+LUAD_Factor_2	hepatoid/mucinous	Estrogen Response Late	0.0005684769468407539	10/34	0.0005684769468407539	10/34	0.6896881556491916	2/13	True	True	False
