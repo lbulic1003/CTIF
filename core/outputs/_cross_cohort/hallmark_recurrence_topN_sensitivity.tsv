@@ -1,0 +1,27 @@
+term	n_cohorts_top50	n_cohorts_top100	n_cohorts_top200	factors_top50	factors_top100	factors_top200
+Estrogen Response Early	2	4	3	BRCA_Factor_3,PRAD_Factor_2	BRCA_Factor_3,BRCA_Factor_4,COAD_Factor_1,LUAD_Factor_2,PRAD_Factor_2	BRCA_Factor_1,BRCA_Factor_3,BRCA_Factor_4,LUAD_Factor_2,PRAD_Factor_1,PRAD_Factor_2,PRAD_Factor_3
+Estrogen Response Late	2	3	3	BRCA_Factor_2,BRCA_Factor_3,PRAD_Factor_2	BRCA_Factor_3,BRCA_Factor_4,LUAD_Factor_2,PRAD_Factor_1,PRAD_Factor_2,PRAD_Factor_3	BRCA_Factor_1,BRCA_Factor_3,BRCA_Factor_4,LUAD_Factor_1,LUAD_Factor_2,PRAD_Factor_1,PRAD_Factor_2,PRAD_Factor_3
+Coagulation	2	2	3	COAD_Factor_1,LUAD_Factor_1	COAD_Factor_1,LUAD_Factor_1	BRCA_Factor_1,BRCA_Factor_2,BRCA_Factor_4,COAD_Factor_1,PRAD_Factor_1
+Epithelial Mesenchymal Transition	3	2	3	BRCA_Factor_1,COAD_Factor_1,COAD_Factor_3,LUAD_Factor_1	COAD_Factor_1,COAD_Factor_3,LUAD_Factor_1	BRCA_Factor_1,BRCA_Factor_2,BRCA_Factor_4,COAD_Factor_1,COAD_Factor_3,LUAD_Factor_1
+Complement	2	2	4	BRCA_Factor_1,LUAD_Factor_1	BRCA_Factor_1,LUAD_Factor_1	BRCA_Factor_1,COAD_Factor_1,LUAD_Factor_1,PRAD_Factor_2
+TNF-alpha Signaling via NF-kB	0	2	3		LUAD_Factor_1,PRAD_Factor_2	COAD_Factor_1,LUAD_Factor_1,PRAD_Factor_1,PRAD_Factor_2,PRAD_Factor_3
+KRAS Signaling Up	1	2	3	LUAD_Factor_1	BRCA_Factor_1,BRCA_Factor_4,LUAD_Factor_1	BRCA_Factor_1,BRCA_Factor_2,COAD_Factor_3,LUAD_Factor_1
+Hypoxia	0	2	1		LUAD_Factor_2,PRAD_Factor_2,PRAD_Factor_3	PRAD_Factor_1,PRAD_Factor_2,PRAD_Factor_3
+Fatty Acid Metabolism	0	2	1		BRCA_Factor_4,COAD_Factor_2	BRCA_Factor_4
+Adipogenesis	0	2	3		BRCA_Factor_4,PRAD_Factor_2	BRCA_Factor_4,COAD_Factor_3,PRAD_Factor_2
+heme Metabolism	0	1	0		COAD_Factor_2	
+UV Response Dn	1	1	1	COAD_Factor_3	COAD_Factor_3	COAD_Factor_1,COAD_Factor_3
+p53 Pathway	1	1	1	PRAD_Factor_2	PRAD_Factor_2	PRAD_Factor_2
+Apical Junction	1	1	1	PRAD_Factor_2	PRAD_Factor_2	COAD_Factor_3
+Cholesterol Homeostasis	0	1	0		PRAD_Factor_3	
+KRAS Signaling Dn	0	1	0		PRAD_Factor_2	
+Allograft Rejection	0	0	1			LUAD_Factor_1
+Bile Acid Metabolism	1	0	1	PRAD_Factor_3		PRAD_Factor_3
+Androgen Response	1	0	1	BRCA_Factor_3		BRCA_Factor_1
+Inflammatory Response	0	0	1			COAD_Factor_3
+IL-6/JAK/STAT3 Signaling	0	0	2			BRCA_Factor_1,COAD_Factor_1
+IL-2/STAT5 Signaling	0	0	2			BRCA_Factor_2,COAD_Factor_1
+Interferon Gamma Response	0	0	2			COAD_Factor_1,PRAD_Factor_1
+Myogenesis	0	0	2			BRCA_Factor_4,COAD_Factor_3
+Xenobiotic Metabolism	0	0	2			BRCA_Factor_4,PRAD_Factor_3
+UV Response Up	0	0	1			PRAD_Factor_3

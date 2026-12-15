@@ -1,0 +1,23 @@
+hallmark	n_cohorts	n_factors	cohorts	factors
+Estrogen Response Late	4	12	BRCA,COAD,LUAD,PRAD	BRCA_Factor_1,BRCA_Factor_2,BRCA_Factor_3,BRCA_Factor_4,COAD_Factor_1,COAD_Factor_2,PRAD_Factor_1,PRAD_Factor_2,PRAD_Factor_3,LUAD_Factor_1,LUAD_Factor_2,LUAD_Factor_3
+Estrogen Response Early	4	8	BRCA,COAD,LUAD,PRAD	BRCA_Factor_1,BRCA_Factor_2,BRCA_Factor_3,BRCA_Factor_4,COAD_Factor_1,PRAD_Factor_2,PRAD_Factor_3,LUAD_Factor_2
+Epithelial Mesenchymal Transition	4	7	BRCA,COAD,LUAD,PRAD	BRCA_Factor_1,BRCA_Factor_2,BRCA_Factor_4,COAD_Factor_1,COAD_Factor_3,PRAD_Factor_1,LUAD_Factor_1
+Complement	4	5	BRCA,COAD,LUAD,PRAD	BRCA_Factor_1,BRCA_Factor_2,COAD_Factor_1,PRAD_Factor_2,LUAD_Factor_1
+Coagulation	3	8	BRCA,COAD,LUAD	BRCA_Factor_1,BRCA_Factor_2,BRCA_Factor_3,BRCA_Factor_4,COAD_Factor_1,COAD_Factor_2,COAD_Factor_3,LUAD_Factor_1
+KRAS Signaling Up	3	7	BRCA,COAD,LUAD	BRCA_Factor_1,BRCA_Factor_2,BRCA_Factor_3,BRCA_Factor_4,COAD_Factor_1,COAD_Factor_3,LUAD_Factor_1
+Apical Junction	3	3	BRCA,COAD,PRAD	BRCA_Factor_2,COAD_Factor_3,PRAD_Factor_2
+Hypoxia	2	3	LUAD,PRAD	PRAD_Factor_2,PRAD_Factor_3,LUAD_Factor_2
+KRAS Signaling Dn	2	3	BRCA,PRAD	BRCA_Factor_2,BRCA_Factor_4,PRAD_Factor_2
+TNF-alpha Signaling via NF-kB	2	3	COAD,PRAD	COAD_Factor_1,PRAD_Factor_2,PRAD_Factor_3
+Fatty Acid Metabolism	2	2	BRCA,COAD	BRCA_Factor_4,COAD_Factor_2
+Myogenesis	2	2	BRCA,COAD	BRCA_Factor_4,COAD_Factor_3
+Angiogenesis	1	2	COAD	COAD_Factor_1,COAD_Factor_3
+Bile Acid Metabolism	1	2	PRAD	PRAD_Factor_1,PRAD_Factor_3
+Adipogenesis	1	1	BRCA	BRCA_Factor_4
+Cholesterol Homeostasis	1	1	PRAD	PRAD_Factor_3
+IL-6/JAK/STAT3 Signaling	1	1	COAD	COAD_Factor_1
+Inflammatory Response	1	1	COAD	COAD_Factor_1
+Pancreas Beta Cells	1	1	COAD	COAD_Factor_1
+UV Response Dn	1	1	COAD	COAD_Factor_3
+Xenobiotic Metabolism	1	1	BRCA	BRCA_Factor_4
+p53 Pathway	1	1	PRAD	PRAD_Factor_2

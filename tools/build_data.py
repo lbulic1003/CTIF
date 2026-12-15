@@ -384,7 +384,7 @@ def build(out_dir: Path, dest: Path) -> dict:
             e = enr[enr["factor"] == fac].sort_values("adj_pval").head(12)
             hallmarks = [
                 {"term": t.term, "overlap": t.overlap, "q": rs(t.adj_pval),
-                 "score": r(t.combined_score, 1),
+                 "score": r(t.odds_ratio, 1),
                  "genes": str(t.overlap_genes).split(";") if pd.notna(t.overlap_genes) else []}
                 for t in e.itertuples()
             ]

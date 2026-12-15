@@ -424,7 +424,7 @@ function openDetail(p) {
 
   /* --- hallmarks --- */
   const hBlock = el("div", {});
-  hBlock.append(el("p", { class: "sub", text: "Hallmark enrichment — MSigDB Hallmark 2020, BH-FDR" }));
+  hBlock.append(el("p", { class: "sub", text: "Hallmark enrichment — MSigDB Hallmark 2020, hypergeometric against the cohort's 1,500 genes, BH-FDR" }));
   if (p.hallmarks.length) {
     const smax = Math.max(...p.hallmarks.map(h => h.score));
     const hb = el("div", { class: "bars" });
@@ -434,14 +434,14 @@ function openDetail(p) {
         el("span", { class: "bar-val", text: "q " + fmtQ(h.q) }),
         el("span", { class: "bar-track" }, [el("span", { class: "bar-fill", style: `width:${(h.score / smax) * 100}%` })])
       ]);
-      bindTip(row, `<b>${h.term}</b><br><span class="k">combined score</span> ${h.score}
+      bindTip(row, `<b>${h.term}</b><br><span class="k">odds ratio</span> ${h.score}
         <br><span class="k">overlap</span> ${h.overlap}
         <br><span class="k">genes</span> ${h.genes.join(", ")}`);
       hb.append(row);
     });
     hBlock.append(hb, tableTwin([
       { h: "Hallmark", get: r => r.term }, { h: "Overlap", get: r => r.overlap },
-      { h: "Combined score", num: true, get: r => r.score }, { h: "q (FDR)", num: true, get: r => fmtQplain(r.q) }
+      { h: "Odds ratio", num: true, get: r => r.score }, { h: "q (FDR)", num: true, get: r => fmtQplain(r.q) }
     ], p.hallmarks, "enrichment table", `${p.code}_hallmark_enrichment`));
   } else hBlock.append(el("p", { class: "empty", text: "No Hallmark term reached FDR < 0.05." }));
   cols.append(hBlock);
