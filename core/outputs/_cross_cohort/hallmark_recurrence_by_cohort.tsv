@@ -1,0 +1,41 @@
+term	cohort	factor_id	label	overlap	odds_ratio	adj_pval	significant
+Adipogenesis	BRCA	BRCA_Factor_4	stromal/adipose/immune	5/15	7.315789473684211	0.0209315611606788	True
+Adipogenesis	COAD	COAD_Factor_3	mesenchymal	3/9	7.185567010309279	0.1186983966234407	False
+Adipogenesis	LUAD	LUAD_Factor_1	EMT/invasive	2/8	4.741496598639456	0.2472818248255922	False
+Adipogenesis	PRAD	PRAD_Factor_2	basal/AR-low	3/7	10.793814432989691	0.0389749478084193	True
+Coagulation	BRCA	BRCA_Factor_1	HER2/apocrine	5/22	4.281733746130031	0.0946254825668122	False
+Coagulation	COAD	COAD_Factor_1	inflammatory/secretory	7/29	4.714565004887586	0.0331075754250915	True
+Coagulation	LUAD	LUAD_Factor_1	EMT/invasive	7/25	5.778972520908005	0.0084223961324537	True
+Coagulation	PRAD	PRAD_Factor_3	AR-luminal ERG-neg	3/21	2.374570446735395	0.4403602464055919	False
+Complement	BRCA	BRCA_Factor_1	HER2/apocrine	8/25	7.0741687979539645	0.0037171153547442	True
+Complement	COAD	COAD_Factor_1	inflammatory/secretory	5/31	2.7813765182186234	0.2028907790145827	False
+Complement	LUAD	LUAD_Factor_1	EMT/invasive	9/22	10.551986475063398	6.584250024631976e-05	True
+Complement	PRAD	PRAD_Factor_2	basal/AR-low	5/24	3.825484764542936	0.0671291787831081	False
+Epithelial Mesenchymal Transition	BRCA	BRCA_Factor_1	HER2/apocrine	6/27	4.191489361702128	0.0709285210438915	False
+Epithelial Mesenchymal Transition	COAD	COAD_Factor_3	mesenchymal	19/38	17.049382716049383	3.4300098150516467e-12	True
+Epithelial Mesenchymal Transition	LUAD	LUAD_Factor_1	EMT/invasive	12/25	14.548951048951048	3.044038244134741e-07	True
+Epithelial Mesenchymal Transition	PRAD	PRAD_Factor_1	ERG-fusion luminal	5/31	2.7813765182186234	0.3337017259684994	False
+Estrogen Response Early	BRCA	BRCA_Factor_3	luminal/ER	23/42	21.71086807928913	3.4176733792641143e-16	True
+Estrogen Response Early	COAD	COAD_Factor_1	inflammatory/secretory	6/23	5.192740926157697	0.0331075754250915	True
+Estrogen Response Early	LUAD	LUAD_Factor_2	hepatoid/mucinous	8/18	12.08695652173913	0.0002229273053404	True
+Estrogen Response Early	PRAD	PRAD_Factor_2	basal/AR-low	7/19	8.706093189964157	0.0013565621303081	True
+Estrogen Response Late	BRCA	BRCA_Factor_3	luminal/ER	21/51	12.139240506329116	8.492184788102439e-12	True
+Estrogen Response Late	COAD	COAD_Factor_2	goblet/intestinal	7/33	3.977667493796526	0.0528218713626273	False
+Estrogen Response Late	LUAD	LUAD_Factor_2	hepatoid/mucinous	10/34	6.37037037037037	0.0005684769468407	True
+Estrogen Response Late	PRAD	PRAD_Factor_2	basal/AR-low	12/34	8.541322314049587	2.1256255701581e-05	True
+Fatty Acid Metabolism	BRCA	BRCA_Factor_4	stromal/adipose/immune	5/17	6.087719298245614	0.0239924930457393	True
+Fatty Acid Metabolism	COAD	COAD_Factor_2	goblet/intestinal	6/15	9.865248226950357	0.0076424028765168	True
+Fatty Acid Metabolism	LUAD	LUAD_Factor_3	TRU/alveolar	1/13	1.1683501683501682	0.969779112095734	False
+Fatty Acid Metabolism	PRAD	PRAD_Factor_3	AR-luminal ERG-neg	2/10	3.5510204081632653	0.4188886159027968	False
+Hypoxia	BRCA	BRCA_Factor_2	basal	3/19	2.6752577319587627	0.3572379319323671	False
+Hypoxia	COAD	COAD_Factor_1	inflammatory/secretory	3/18	2.855670103092784	0.2404810307374723	False
+Hypoxia	LUAD	LUAD_Factor_2	hepatoid/mucinous	5/15	7.315789473684211	0.0209315611606788	True
+Hypoxia	PRAD	PRAD_Factor_2	basal/AR-low	5/14	8.134502923976608	0.0097193804357997	True
+KRAS Signaling Up	BRCA	BRCA_Factor_1	HER2/apocrine	8/32	4.985507246376812	0.0122024629155289	True
+KRAS Signaling Up	COAD	COAD_Factor_3	mesenchymal	7/39	3.217741935483871	0.1040880308234934	False
+KRAS Signaling Up	LUAD	LUAD_Factor_1	EMT/invasive	8/37	4.110944527736132	0.0169253884892876	True
+KRAS Signaling Up	PRAD	PRAD_Factor_2	basal/AR-low	4/32	2.0416666666666665	0.4403602464055919	False
+TNF-alpha Signaling via NF-kB	BRCA	BRCA_Factor_3	luminal/ER	2/16	2.020408163265306	0.5841845654026337	False
+TNF-alpha Signaling via NF-kB	COAD	COAD_Factor_1	inflammatory/secretory	4/17	4.44551282051282	0.1345638932124548	False
+TNF-alpha Signaling via NF-kB	LUAD	LUAD_Factor_1	EMT/invasive	4/10	9.680555555555555	0.0171658373484201	True
+TNF-alpha Signaling via NF-kB	PRAD	PRAD_Factor_2	basal/AR-low	6/30	3.6595744680851054	0.0498439442141204	True

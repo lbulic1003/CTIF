@@ -675,7 +675,7 @@ function drawCross() {
   let max = 0;
   for (let i = 0; i < labels.length; i++)
     for (let j = 0; j < labels.length; j++)
-      if (i !== j) max = Math.max(max, M[i][j]);
+      if (i !== j && M[i][j] != null) max = Math.max(max, M[i][j]);
 
   const color = v => `var(${SEQ[Math.min(SEQ.length - 1, Math.max(0, Math.round((v / max) * (SEQ.length - 1))))]})`;
 
@@ -710,19 +710,20 @@ function drawCross() {
       ])
     ]);
     labels.forEach((lb, j) => {
-      const pb = PROG_BY_ID[lb], v = M[i][j], self = i === j;
+      const pb = PROG_BY_ID[lb], v = M[i][j], self = i === j, na = !self && v == null;
       const cell = el("button", {
-        class: "hm-cell" + (self ? " self" : "") + (isGroupStart(j) ? " hm-grp" : ""),
+        class: "hm-cell" + (self ? " self" : "") + (na ? " na" : "") + (isGroupStart(j) ? " hm-grp" : ""),
         type: "button", disabled: self,
         "aria-pressed": String(!!selPair && selPair.i === i && selPair.j === j),
-        "aria-label": `${pa.code} versus ${pb.code}: ${v}`,
-        style: self ? "" : `background:${color(v)}`,
+        "aria-label": `${pa.code} versus ${pb.code}: ${na ? "undefined" : v}`,
+        style: self || na ? "" : `background:${color(v)}`,
         onclick: self ? null : () => { selPair = { i, j }; drawCross(); }
-      }, self ? ["—"] : []);
+      }, self ? ["—"] : na ? ["·"] : []);
       if (!self) bindTip(cell, `<b>${pa.code}</b> × <b>${pb.code}</b><br>
         <span class="k">${pa.cohort} ${pa.label}</span><br>
         <span class="k">${pb.cohort} ${pb.label}</span><br>
-        <span class="k">${metric === "jaccard" ? "Jaccard" : "cosine"}</span> ${v}`);
+        <span class="k">${metric === "jaccard" ? "Jaccard" : "cosine"}</span> ${na
+          ? "undefined — at least one of the two programs has no significant Hallmark term" : v}`);
       tr.append(el("td", {}, [cell]));
     });
     tbody.append(tr);
@@ -734,14 +735,14 @@ function drawCross() {
     el("div", { class: "legend-ramp", "aria-hidden": "true" },
       SEQ.map(s => el("i", { style: `background:var(${s})` }))),
     el("span", { text: max.toFixed(2) }),
-    el("span", { text: metric === "jaccard" ? "— gene-set overlap (diagonal omitted)" : "— pathway-profile cosine (diagonal omitted)" })
+    el("span", { text: metric === "jaccard" ? "— gene-set overlap (diagonal omitted)" : "— pathway-profile cosine (diagonal omitted; · undefined: a program with no significant Hallmark term)" })
   ]);
 
   const flat = [];
   labels.forEach((la, i) => labels.forEach((lb, j) => {
     if (i < j) flat.push({ a: PROG_BY_ID[la], b: PROG_BY_ID[lb], v: M[i][j] });
   }));
-  flat.sort((x, y) => y.v - x.v);
+  flat.sort((x, y) => (y.v ?? -1) - (x.v ?? -1));
 
   out.append(
     el("div", { class: "hm-scroll" }, [tbl]),
@@ -749,7 +750,7 @@ function drawCross() {
     tableTwin([
       { h: "Program A", get: r => r.a.code }, { h: "Label A", get: r => r.a.label },
       { h: "Program B", get: r => r.b.code }, { h: "Label B", get: r => r.b.label },
-      { h: metric === "jaccard" ? "Jaccard" : "Cosine", num: true, get: r => r.v }
+      { h: metric === "jaccard" ? "Jaccard" : "Cosine", num: true, get: r => r.v ?? "undefined" }
     ], flat, `all ${flat.length} pairs as a table`, `cross_cancer_${metric}_pairs`));
 
   if (selPair) {
@@ -760,7 +761,7 @@ function drawCross() {
     out.append(el("div", { class: "pairbox" }, [
       el("h4", { text: `${pa.code} ${pa.label}  ×  ${pb.code} ${pb.label}` }),
       el("p", { class: "pair-meta",
-        text: `${pa.cohort} versus ${pb.cohort} · Jaccard ${DATA.cross.jaccard[i][j]} · pathway cosine ${DATA.cross.cosine[i][j]}` }),
+        text: `${pa.cohort} versus ${pb.cohort} · Jaccard ${DATA.cross.jaccard[i][j]} · pathway cosine ${DATA.cross.cosine[i][j] ?? "undefined"}` }),
       el("div", { class: "pair-cols" }, [
         el("div", {}, [
           el("p", { class: "sub", text: `Shared genes — ${sh.genes.length} of the top ${jaccard_n}` }),

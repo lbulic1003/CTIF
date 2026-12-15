@@ -309,6 +309,7 @@ table.dt td.num { font-variant-numeric: tabular-nums; }
   display: grid; place-items: center;
 }
 .hm-cell.self { cursor: default; background: var(--surface-2) !important; color: var(--text-muted); }
+.hm-cell.na { background: var(--surface-2); color: var(--text-muted); }
 .hm-cell[aria-pressed="true"] { outline: 2px solid var(--text-primary); outline-offset: 1px; }
 .hm-grp { border-left: 2px solid var(--axis) !important; }
 .hm th.cohort {
