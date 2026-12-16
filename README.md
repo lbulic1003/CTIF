@@ -2,9 +2,11 @@
 
 **Explore the results in the interactive portal: [ctif-portal.netlify.app](https://ctif-portal.netlify.app)**
 
-This repository contains the analytic code for the Cancer Transcriptomic Intelligence Framework project. It applies a single unsupervised pipeline — consensus non-negative matrix factorisation — identically, and without cancer-specific tuning, to four TCGA carcinoma cohorts: breast (BRCA), colon (COAD), prostate (PRAD) and lung adenocarcinoma (LUAD), 2,395 patients in total. Because every step is uniform across cohorts and the factorisation rank is the only cohort-specific quantity, the resulting transcriptional programmes can be compared directly across cancers rather than as four separate subtyping exercises.
+This repository contains the analytic code for the Cancer Transcriptomic Intelligence Framework (CTIF). It applies one unsupervised pipeline — consensus non-negative matrix factorization — with the same settings, separately to each of four TCGA carcinoma cohorts: breast (BRCA), colon (COAD), prostate (PRAD) and lung adenocarcinoma (LUAD), 2,395 patients in total. Two quantities are chosen per cohort: the 1,500 most variable genes and the factorization rank (from stability metrics and the persistence of programs at neighboring ranks).
 
-The pipeline decomposes each cohort into a small set of transcriptional programmes, characterises them by gene signature and Hallmark enrichment, and tests them against clinical variables and survival endpoints. It then compares programmes across cohorts by gene overlap and enrichment similarity, separating a component shared by all four carcinomas from programmes private to each cancer's epithelial lineage. The programmes also recover each cancer's established subtype scheme without supervision, which the analysis treats as an internal control on the method.
+The pipeline decomposes each cohort into a small set of transcriptional programs, characterizes them by gene signature and Hallmark enrichment (against each cohort's 1,500 genes), compares them with published classifications (PAM50, CMS, the TCGA prostate mRNA clusters, the lung adenocarcinoma expression subtypes) and tests them against clinical variables and survival endpoints. It then compares programs across cohorts by top-gene overlap counted within the genes both cohorts retain and by co-expression coherence in the other cohorts: stromal and inflammatory programs are shared across cancers more often than epithelial differentiation programs. Robustness to restarts, neighboring ranks, the gene filter and the blocklists is checked in notebooks 10 and 11.
+
+The results reported in the revised manuscript (npj Systems Biology and Applications) correspond to the release tag `paper-1-r1`.
 
 ## Repository layout
 

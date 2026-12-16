@@ -68,8 +68,9 @@
   <section id="panel-atlas" class="panel" aria-labelledby="h-atlas">
     <div class="panel-head">
       <h2 id="h-atlas">Program atlas</h2>
-      <p>Each cohort was factorized independently with the same untuned pipeline. Select a
-         program for its gene signature, Hallmark enrichment and clinical associations.</p>
+      <p>Each cohort was factorized separately with the same pipeline and settings; the 1,500
+         input genes and the rank were chosen per cohort. Select a program for its gene signature,
+         Hallmark enrichment and clinical associations.</p>
     </div>
     <div class="filterbar" role="group" aria-label="Filter programs by cohort">
       <span class="filter-label">Cohort</span>
@@ -193,18 +194,22 @@
   <section id="panel-cross" class="panel" hidden aria-labelledby="h-cross">
     <div class="panel-head">
       <h2 id="h-cross">Cross-cancer comparison</h2>
-      <p>Programs compared pairwise across cohorts. Select any cell for the genes and
-         Hallmark terms the two programs share.</p>
+      <p>Each cohort's programs were learned from its own 1,500 genes, so programs are compared
+         only on genes both cohorts retain. <b>Gene overlap</b>: Jaccard index of the top-100 genes
+         within those shared genes; select a cell for the genes the two programs share.
+         <b>Coherence</b>: whether a program's genes still form a co-expressed module in each
+         other cohort, against random gene sets.</p>
     </div>
     <div class="filterbar" role="group" aria-label="Similarity metric">
       <span class="filter-label">Metric</span>
       <div class="chips" id="cross-chips">
         <button class="chip" data-metric="jaccard" aria-pressed="true">Gene overlap</button>
-        <button class="chip" data-metric="cosine" aria-pressed="false">Pathway similarity</button>
+        <button class="chip" data-metric="coherence" aria-pressed="false">Coherence</button>
       </div>
       <span class="hint" id="cross-hint"></span>
     </div>
     <div id="cross-out"></div>
+    <div id="meta-out"></div>
     <div id="recurrence-out"></div>
   </section>
 

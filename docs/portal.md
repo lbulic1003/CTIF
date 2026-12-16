@@ -15,9 +15,11 @@ Three panels:
   Hypergeometric, Benjamini–Hochberg corrected across all programs.
 - **Projector** — upload an expression matrix and get each sample's loading on every program,
   the dominant program, percentiles against TCGA, and a CSV export. Runs entirely in the browser.
-- **Cross-cancer** — pairwise gene overlap (Jaccard of top-100 sets) and pathway-profile
-  cosine between all fourteen programs, with the shared genes and Hallmark terms for
-  any pair, plus Hallmark recurrence across cohorts.
+- **Cross-cancer** — gene overlap between programs of different cohorts (Jaccard of each
+  program's top 100 genes among the genes both cohorts retain, Bonferroni-corrected
+  hypergeometric p), coherence of each program's genes in every other cohort, the gene-level
+  meta-programs, and Hallmark recurrence (notebook 06, Parts 7–8). The pathway-profile cosine
+  view was removed in the revision.
 
 ## Layout
 

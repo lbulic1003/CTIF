@@ -664,13 +664,13 @@ function renderCross() {
 
 function drawCross() {
   const { labels, shared, recurrence, jaccard_n } = DATA.cross;
-  const M = DATA.cross[metric];
   const out = $("#cross-out");
   out.replaceChildren();
+  drawMeta();
+  if (metric === "coherence") { drawCoherence(out); drawRecurrence(recurrence); return; }
+  const M = DATA.cross.jaccard;
 
-  $("#cross-hint").textContent = metric === "jaccard"
-    ? `Jaccard index of the top-${jaccard_n} gene sets`
-    : "Cosine similarity of Hallmark enrichment profiles";
+  $("#cross-hint").textContent = `Jaccard index of the top-${jaccard_n} genes, counted within genes both cohorts retain`;
 
   let max = 0;
   for (let i = 0; i < labels.length; i++)
@@ -710,7 +710,7 @@ function drawCross() {
       ])
     ]);
     labels.forEach((lb, j) => {
-      const pb = PROG_BY_ID[lb], v = M[i][j], self = i === j, na = !self && v == null;
+      const pb = PROG_BY_ID[lb], v = M[i][j], self = i === j || pa.cohort === pb.cohort, na = false;
       const cell = el("button", {
         class: "hm-cell" + (self ? " self" : "") + (na ? " na" : "") + (isGroupStart(j) ? " hm-grp" : ""),
         type: "button", disabled: self,
@@ -718,12 +718,11 @@ function drawCross() {
         "aria-label": `${pa.code} versus ${pb.code}: ${na ? "undefined" : v}`,
         style: self || na ? "" : `background:${color(v)}`,
         onclick: self ? null : () => { selPair = { i, j }; drawCross(); }
-      }, self ? ["—"] : na ? ["·"] : []);
+      }, self ? ["—"] : []);
       if (!self) bindTip(cell, `<b>${pa.code}</b> × <b>${pb.code}</b><br>
         <span class="k">${pa.cohort} ${pa.label}</span><br>
         <span class="k">${pb.cohort} ${pb.label}</span><br>
-        <span class="k">${metric === "jaccard" ? "Jaccard" : "cosine"}</span> ${na
-          ? "undefined — at least one of the two programs has no significant Hallmark term" : v}`);
+        <span class="k">Jaccard</span> ${v} · <span class="k">Bonferroni p</span> ${DATA.cross.jaccard_p[i][j]}`);
       tr.append(el("td", {}, [cell]));
     });
     tbody.append(tr);
@@ -735,12 +734,12 @@ function drawCross() {
     el("div", { class: "legend-ramp", "aria-hidden": "true" },
       SEQ.map(s => el("i", { style: `background:var(${s})` }))),
     el("span", { text: max.toFixed(2) }),
-    el("span", { text: metric === "jaccard" ? "— gene-set overlap (diagonal omitted)" : "— pathway-profile cosine (diagonal omitted; · undefined: a program with no significant Hallmark term)" })
+    el("span", { text: "— overlap within shared genes (— same cohort, not compared)" })
   ]);
 
   const flat = [];
   labels.forEach((la, i) => labels.forEach((lb, j) => {
-    if (i < j) flat.push({ a: PROG_BY_ID[la], b: PROG_BY_ID[lb], v: M[i][j] });
+    if (i < j && M[i][j] != null) flat.push({ a: PROG_BY_ID[la], b: PROG_BY_ID[lb], v: M[i][j], p: DATA.cross.jaccard_p[i][j] });
   }));
   flat.sort((x, y) => (y.v ?? -1) - (x.v ?? -1));
 
@@ -750,8 +749,8 @@ function drawCross() {
     tableTwin([
       { h: "Program A", get: r => r.a.code }, { h: "Label A", get: r => r.a.label },
       { h: "Program B", get: r => r.b.code }, { h: "Label B", get: r => r.b.label },
-      { h: metric === "jaccard" ? "Jaccard" : "Cosine", num: true, get: r => r.v ?? "undefined" }
-    ], flat, `all ${flat.length} pairs as a table`, `cross_cancer_${metric}_pairs`));
+      { h: "Jaccard", num: true, get: r => r.v }, { h: "Bonferroni p", num: true, get: r => r.p }
+    ], flat, `all ${flat.length} cross-cohort pairs as a table`, "cross_cancer_overlap_pairs"));
 
   if (selPair) {
     const { i, j } = selPair;
@@ -761,10 +760,10 @@ function drawCross() {
     out.append(el("div", { class: "pairbox" }, [
       el("h4", { text: `${pa.code} ${pa.label}  ×  ${pb.code} ${pb.label}` }),
       el("p", { class: "pair-meta",
-        text: `${pa.cohort} versus ${pb.cohort} · Jaccard ${DATA.cross.jaccard[i][j]} · pathway cosine ${DATA.cross.cosine[i][j] ?? "undefined"}` }),
+        text: `${pa.cohort} versus ${pb.cohort} · Jaccard ${DATA.cross.jaccard[i][j]} within ${sh.universe} shared genes · Bonferroni p ${DATA.cross.jaccard_p[i][j]}` }),
       el("div", { class: "pair-cols" }, [
         el("div", {}, [
-          el("p", { class: "sub", text: `Shared genes — ${sh.genes.length} of the top ${jaccard_n}` }),
+          el("p", { class: "sub", text: `Shared genes — ${sh.genes.length} (top ${jaccard_n}, within shared genes)` }),
           sh.genes.length
             ? el("div", { class: "genechips" }, sh.genes.map(g => el("span", { class: "gchip", text: g })))
             : el("p", { class: "empty", text: "No gene appears in both top-100 sets." })
@@ -779,17 +778,20 @@ function drawCross() {
     ]));
   }
 
-  /* recurrence */
+  drawRecurrence(recurrence);
+}
+
+function drawRecurrence(recurrence) {
   const rout = $("#recurrence-out");
   rout.replaceChildren();
-  const all4 = recurrence.filter(r => r.n_cohorts === COHORTS.length);
+  const multi = recurrence.filter(r => r.n_cohorts >= 2);
   rout.append(el("div", { class: "panel-block" }, [
-    el("p", { class: "sub", text: `Hallmark recurrence — terms enriched in all ${nword(COHORTS.length)} cohorts (${all4.length} of ${recurrence.length})` }),
-    el("div", { class: "bars" }, all4.slice(0, 12).map(r => {
+    el("p", { class: "sub", text: `Hallmark recurrence — terms enriched in two or more cohorts (${multi.length} of ${recurrence.length}). Counts depend on the enrichment background and gene filter, so the comparison above rests on genes, not terms; the estrogen-response sets reflect luminal-secretory genes they contain.` }),
+    el("div", { class: "bars" }, multi.slice(0, 12).map(r => {
       const row = el("div", { class: "bar-row", style: "--c:var(--seq-450)" }, [
         el("span", { class: "bar-name", text: r.hallmark }),
-        el("span", { class: "bar-val", text: `${r.n_factors}/14` }),
-        el("span", { class: "bar-track" }, [el("span", { class: "bar-fill", style: `width:${(r.n_factors / 14) * 100}%` })])
+        el("span", { class: "bar-val", text: `${r.n_cohorts}/${COHORTS.length}` }),
+        el("span", { class: "bar-track" }, [el("span", { class: "bar-fill", style: `width:${(r.n_cohorts / COHORTS.length) * 100}%` })])
       ]);
       bindTip(row, `<b>${r.hallmark}</b><br><span class="k">enriched in</span> ${r.n_factors} of ${DATA.meta.n_programs} programs
         <br><span class="k">cohorts</span> ${r.cohorts.join(", ")}`);
@@ -798,8 +800,68 @@ function drawCross() {
     tableTwin([
       { h: "Hallmark", get: r => r.hallmark }, { h: "Cohorts", num: true, get: r => r.n_cohorts },
       { h: "Programs", num: true, get: r => r.n_factors }, { h: "Which", get: r => r.cohorts.join(" ") }
-    ], recurrence, `all ${recurrence.length} recurrent terms`, "hallmark_recurrence")
+    ], recurrence, `all ${recurrence.length} enriched terms`, "hallmark_recurrence")
   ]));
+}
+
+function drawMeta() {
+  const mout = $("#meta-out");
+  mout.replaceChildren();
+  const groups = {};
+  DATA.cross.meta_programs.forEach(m => {
+    if (m.meta === "cancer-specific") return;
+    (groups[m.meta] = groups[m.meta] || { members: m.members, support: m.support });
+  });
+  const specific = DATA.cross.meta_programs.filter(m => m.meta === "cancer-specific")
+    .map(m => PROG_BY_ID[m.program].code.replace("CTIF-", ""));
+  mout.append(el("div", { class: "panel-block" }, [
+    el("p", { class: "sub", text: "Groups of programs that share genes across cohorts (average linkage on 1 − Jaccard, cut at 0.80)" }),
+    el("ul", { class: "meta-list" }, Object.entries(groups).map(([g, v]) =>
+      el("li", {}, [el("b", { text: g }), document.createTextNode(` — ${v.members} · ${v.support}`)]))),
+    tableTwin([
+      { h: "Group", get: r => r[0] }, { h: "Programs", get: r => r[1].members }, { h: "Support", get: r => r[1].support }
+    ], Object.entries(groups), "groups as a table", "meta_programs"),
+    el("p", { class: "hint", text: `No cross-cohort partner: ${specific.join(", ")}. Shared bulk signals do not show a shared cell of origin or mechanism.` })
+  ]));
+}
+
+function drawCoherence(out) {
+  $("#cross-hint").textContent = "z of each program's genes as a co-expression module, against 2,000 random gene sets";
+  const by = {};
+  DATA.cross.coherence.forEach(c => { (by[c.program] = by[c.program] || {})[c.target] = c; });
+  const tbl = el("table", { class: "hm" });
+  tbl.append(el("thead", {}, [el("tr", {}, [el("th", {}),
+    ...COHORTS.map(c => el("th", { class: "col", scope: "col", style: `--ch:${CVAR[c]}`, text: "in " + c }))])]));
+  const tb = el("tbody", {});
+  const color = z => `var(${SEQ[Math.min(SEQ.length - 1, Math.max(0, Math.round((Math.min(z, 15) / 15) * (SEQ.length - 1))))]})`;
+  const flat = [];
+  DATA.cross.labels.forEach(l => {
+    const pa = PROG_BY_ID[l], rec = by[l] || {};
+    const tr = el("tr", {}, [el("th", { class: "row", scope: "row" }, [
+      el("span", { style: `color:${CVAR[pa.cohort]}`, text: pa.code.replace("CTIF-", "") + " " }),
+      el("span", { class: "nm", text: pa.label })])]);
+    COHORTS.forEach(c => {
+      const x = rec[c];
+      if (!x) { tr.append(el("td", {})); return; }
+      flat.push({ a: pa, t: c, z: x.z, p: x.p, ok: x.coherent, self: x.self });
+      const cell = el("button", { class: "hm-cell" + (x.self ? " self" : ""), type: "button", disabled: true,
+        "aria-label": `${pa.code} in ${c}: z ${x.z}${x.coherent ? ", coherent" : ""}`,
+        style: x.self ? "" : `background:${color(Math.max(0, x.z))};color:${x.z > 7 ? "#fff" : "inherit"};font-size:15px` },
+        [x.self ? "own" : (x.coherent ? "•" : "")]);
+      bindTip(cell, `<b>${pa.code}</b> genes in <b>${c}</b><br><span class="k">z</span> ${x.z} · <span class="k">empirical p</span> ${x.p}`
+        + `<br>${x.coherent ? "coherent (p < 0.05/42)" : "not coherent"}${x.self ? " · own cohort (control)" : ""}`);
+      tr.append(el("td", {}, [cell]));
+    });
+    tb.append(tr);
+  });
+  tbl.append(tb);
+  out.append(el("div", { class: "hm-scroll" }, [tbl]),
+    el("p", { class: "hint", text: "• coherent: empirical p < 0.05/42 (Bonferroni over the cross-cohort tests); own: the program's own cohort, a positive control." }),
+    tableTwin([
+      { h: "Program", get: r => r.a.code }, { h: "Label", get: r => r.a.label }, { h: "In cohort", get: r => r.t },
+      { h: "z", num: true, get: r => r.z }, { h: "Empirical p", num: true, get: r => r.p },
+      { h: "Coherent", get: r => r.self ? "own cohort" : (r.ok ? "yes" : "no") }
+    ], flat, "coherence as a table", "cross_cancer_coherence"));
 }
 
 const isGroupStart = j => [0, 4, 8, 11].includes(j);
