@@ -1,0 +1,43 @@
+factor_id	label	class	other_cohort	frac_top100_in_other_universe
+BRCA_Factor_1	HER2/apocrine	epithelial differentiation	COAD	0.45
+BRCA_Factor_1	HER2/apocrine	epithelial differentiation	PRAD	0.56
+BRCA_Factor_1	HER2/apocrine	epithelial differentiation	LUAD	0.53
+BRCA_Factor_2	basal	epithelial differentiation	COAD	0.5
+BRCA_Factor_2	basal	epithelial differentiation	PRAD	0.63
+BRCA_Factor_2	basal	epithelial differentiation	LUAD	0.55
+BRCA_Factor_3	luminal/ER	epithelial differentiation	COAD	0.37
+BRCA_Factor_3	luminal/ER	epithelial differentiation	PRAD	0.38
+BRCA_Factor_3	luminal/ER	epithelial differentiation	LUAD	0.44
+BRCA_Factor_4	stromal/adipose/immune	stromal/inflammatory	COAD	0.67
+BRCA_Factor_4	stromal/adipose/immune	stromal/inflammatory	PRAD	0.6
+BRCA_Factor_4	stromal/adipose/immune	stromal/inflammatory	LUAD	0.54
+COAD_Factor_1	inflammatory/secretory	stromal/inflammatory	BRCA	0.49
+COAD_Factor_1	inflammatory/secretory	stromal/inflammatory	PRAD	0.51
+COAD_Factor_1	inflammatory/secretory	stromal/inflammatory	LUAD	0.55
+COAD_Factor_2	goblet/intestinal	epithelial differentiation	BRCA	0.46
+COAD_Factor_2	goblet/intestinal	epithelial differentiation	PRAD	0.43
+COAD_Factor_2	goblet/intestinal	epithelial differentiation	LUAD	0.53
+COAD_Factor_3	mesenchymal	stromal/inflammatory	BRCA	0.31
+COAD_Factor_3	mesenchymal	stromal/inflammatory	PRAD	0.39
+COAD_Factor_3	mesenchymal	stromal/inflammatory	LUAD	0.23
+COAD_Factor_4	canonical-Wnt	epithelial differentiation	BRCA	0.33
+COAD_Factor_4	canonical-Wnt	epithelial differentiation	PRAD	0.38
+COAD_Factor_4	canonical-Wnt	epithelial differentiation	LUAD	0.48
+PRAD_Factor_1	ERG-fusion luminal	epithelial differentiation	BRCA	0.52
+PRAD_Factor_1	ERG-fusion luminal	epithelial differentiation	COAD	0.35
+PRAD_Factor_1	ERG-fusion luminal	epithelial differentiation	LUAD	0.39
+PRAD_Factor_2	basal/AR-low	epithelial differentiation	BRCA	0.74
+PRAD_Factor_2	basal/AR-low	epithelial differentiation	COAD	0.5
+PRAD_Factor_2	basal/AR-low	epithelial differentiation	LUAD	0.59
+PRAD_Factor_3	AR-luminal ERG-neg	epithelial differentiation	BRCA	0.47
+PRAD_Factor_3	AR-luminal ERG-neg	epithelial differentiation	COAD	0.46
+PRAD_Factor_3	AR-luminal ERG-neg	epithelial differentiation	LUAD	0.27
+LUAD_Factor_1	EMT/invasive	stromal/inflammatory	BRCA	0.68
+LUAD_Factor_1	EMT/invasive	stromal/inflammatory	COAD	0.55
+LUAD_Factor_1	EMT/invasive	stromal/inflammatory	PRAD	0.55
+LUAD_Factor_2	hepatoid/mucinous	epithelial differentiation	BRCA	0.66
+LUAD_Factor_2	hepatoid/mucinous	epithelial differentiation	COAD	0.54
+LUAD_Factor_2	hepatoid/mucinous	epithelial differentiation	PRAD	0.51
+LUAD_Factor_3	TRU/alveolar	epithelial differentiation	BRCA	0.59
+LUAD_Factor_3	TRU/alveolar	epithelial differentiation	COAD	0.57
+LUAD_Factor_3	TRU/alveolar	epithelial differentiation	PRAD	0.52

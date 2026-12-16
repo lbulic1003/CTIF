@@ -1,0 +1,74 @@
+factor_a	factor_b	label_a	label_b	class_pair	shared_genes	jaccard	eligible_genes	conditional_jaccard
+BRCA_Factor_4	COAD_Factor_3	stromal/adipose/immune	mesenchymal	stromal/inflammatory x stromal/inflammatory	21	0.11731843575418995	77	0.2727272727272727
+BRCA_Factor_2	PRAD_Factor_2	basal	basal/AR-low	epithelial differentiation x epithelial differentiation	29	0.1695906432748538	108	0.26851851851851855
+BRCA_Factor_1	LUAD_Factor_1	HER2/apocrine	EMT/invasive	epithelial differentiation x stromal/inflammatory	24	0.13636363636363635	97	0.24742268041237114
+COAD_Factor_1	LUAD_Factor_1	inflammatory/secretory	EMT/invasive	stromal/inflammatory x stromal/inflammatory	19	0.10497237569060773	91	0.2087912087912088
+BRCA_Factor_4	PRAD_Factor_2	stromal/adipose/immune	basal/AR-low	epithelial differentiation x stromal/inflammatory	23	0.12994350282485875	111	0.2072072072072072
+BRCA_Factor_2	LUAD_Factor_1	basal	EMT/invasive	epithelial differentiation x stromal/inflammatory	19	0.10497237569060773	104	0.18269230769230768
+COAD_Factor_1	LUAD_Factor_3	inflammatory/secretory	TRU/alveolar	epithelial differentiation x stromal/inflammatory	17	0.09289617486338798	95	0.17894736842105263
+BRCA_Factor_4	PRAD_Factor_3	stromal/adipose/immune	AR-luminal ERG-neg	epithelial differentiation x stromal/inflammatory	16	0.08695652173913043	91	0.17582417582417584
+COAD_Factor_1	PRAD_Factor_2	inflammatory/secretory	basal/AR-low	epithelial differentiation x stromal/inflammatory	14	0.07526881720430108	87	0.16091954022988506
+COAD_Factor_3	PRAD_Factor_1	mesenchymal	ERG-fusion luminal	epithelial differentiation x stromal/inflammatory	10	0.05263157894736842	64	0.15625
+BRCA_Factor_1	LUAD_Factor_3	HER2/apocrine	TRU/alveolar	epithelial differentiation x epithelial differentiation	15	0.08108108108108109	97	0.15463917525773196
+BRCA_Factor_3	PRAD_Factor_1	luminal/ER	ERG-fusion luminal	epithelial differentiation x epithelial differentiation	12	0.06382978723404255	78	0.15384615384615385
+BRCA_Factor_3	COAD_Factor_2	luminal/ER	goblet/intestinal	epithelial differentiation x epithelial differentiation	11	0.0582010582010582	72	0.1527777777777778
+BRCA_Factor_1	COAD_Factor_3	HER2/apocrine	mesenchymal	epithelial differentiation x stromal/inflammatory	10	0.05263157894736842	66	0.15151515151515152
+BRCA_Factor_2	COAD_Factor_1	basal	inflammatory/secretory	epithelial differentiation x stromal/inflammatory	13	0.06951871657754011	86	0.1511627906976744
+BRCA_Factor_3	PRAD_Factor_3	luminal/ER	AR-luminal ERG-neg	epithelial differentiation x epithelial differentiation	11	0.0582010582010582	74	0.14864864864864866
+COAD_Factor_1	LUAD_Factor_2	inflammatory/secretory	hepatoid/mucinous	epithelial differentiation x stromal/inflammatory	14	0.07526881720430108	95	0.14736842105263157
+COAD_Factor_3	LUAD_Factor_1	mesenchymal	EMT/invasive	stromal/inflammatory x stromal/inflammatory	10	0.05263157894736842	68	0.14705882352941177
+BRCA_Factor_1	COAD_Factor_1	HER2/apocrine	inflammatory/secretory	epithelial differentiation x stromal/inflammatory	12	0.06382978723404255	82	0.14634146341463414
+COAD_Factor_2	LUAD_Factor_3	goblet/intestinal	TRU/alveolar	epithelial differentiation x epithelial differentiation	14	0.07526881720430108	96	0.14583333333333334
+PRAD_Factor_2	LUAD_Factor_3	basal/AR-low	TRU/alveolar	epithelial differentiation x epithelial differentiation	14	0.07526881720430108	97	0.14432989690721648
+BRCA_Factor_1	PRAD_Factor_2	HER2/apocrine	basal/AR-low	epithelial differentiation x epithelial differentiation	16	0.08695652173913043	114	0.14035087719298245
+BRCA_Factor_1	PRAD_Factor_1	HER2/apocrine	ERG-fusion luminal	epithelial differentiation x epithelial differentiation	13	0.06951871657754011	95	0.1368421052631579
+COAD_Factor_3	PRAD_Factor_3	mesenchymal	AR-luminal ERG-neg	epithelial differentiation x stromal/inflammatory	10	0.05263157894736842	75	0.13333333333333333
+BRCA_Factor_1	PRAD_Factor_3	HER2/apocrine	AR-luminal ERG-neg	epithelial differentiation x epithelial differentiation	12	0.06382978723404255	91	0.13186813186813187
+BRCA_Factor_4	PRAD_Factor_1	stromal/adipose/immune	ERG-fusion luminal	epithelial differentiation x stromal/inflammatory	13	0.06951871657754011	99	0.13131313131313133
+BRCA_Factor_1	LUAD_Factor_2	HER2/apocrine	hepatoid/mucinous	epithelial differentiation x epithelial differentiation	13	0.06951871657754011	106	0.12264150943396226
+BRCA_Factor_3	COAD_Factor_1	luminal/ER	inflammatory/secretory	epithelial differentiation x stromal/inflammatory	9	0.04712041884816754	77	0.11688311688311688
+COAD_Factor_2	LUAD_Factor_2	goblet/intestinal	hepatoid/mucinous	epithelial differentiation x epithelial differentiation	11	0.0582010582010582	96	0.11458333333333333
+PRAD_Factor_3	LUAD_Factor_2	AR-luminal ERG-neg	hepatoid/mucinous	epithelial differentiation x epithelial differentiation	8	0.041666666666666664	70	0.11428571428571428
+PRAD_Factor_3	LUAD_Factor_3	AR-luminal ERG-neg	TRU/alveolar	epithelial differentiation x epithelial differentiation	8	0.041666666666666664	71	0.11267605633802817
+BRCA_Factor_3	LUAD_Factor_2	luminal/ER	hepatoid/mucinous	epithelial differentiation x epithelial differentiation	11	0.0582010582010582	99	0.1111111111111111
+BRCA_Factor_1	COAD_Factor_2	HER2/apocrine	goblet/intestinal	epithelial differentiation x epithelial differentiation	9	0.04712041884816754	82	0.10975609756097561
+BRCA_Factor_3	PRAD_Factor_2	luminal/ER	basal/AR-low	epithelial differentiation x epithelial differentiation	11	0.0582010582010582	101	0.10891089108910891
+COAD_Factor_4	LUAD_Factor_2	canonical-Wnt	hepatoid/mucinous	epithelial differentiation x epithelial differentiation	10	0.05263157894736842	92	0.10869565217391304
+BRCA_Factor_2	LUAD_Factor_3	basal	TRU/alveolar	epithelial differentiation x epithelial differentiation	11	0.0582010582010582	103	0.10679611650485436
+COAD_Factor_1	PRAD_Factor_3	inflammatory/secretory	AR-luminal ERG-neg	epithelial differentiation x stromal/inflammatory	9	0.04712041884816754	88	0.10227272727272728
+COAD_Factor_4	PRAD_Factor_2	canonical-Wnt	basal/AR-low	epithelial differentiation x epithelial differentiation	8	0.041666666666666664	80	0.1
+BRCA_Factor_4	COAD_Factor_2	stromal/adipose/immune	goblet/intestinal	epithelial differentiation x stromal/inflammatory	10	0.05263157894736842	103	0.0970873786407767
+PRAD_Factor_2	LUAD_Factor_1	basal/AR-low	EMT/invasive	epithelial differentiation x stromal/inflammatory	10	0.05263157894736842	104	0.09615384615384616
+BRCA_Factor_2	PRAD_Factor_1	basal	ERG-fusion luminal	epithelial differentiation x epithelial differentiation	10	0.05263157894736842	105	0.09523809523809523
+BRCA_Factor_2	COAD_Factor_3	basal	mesenchymal	epithelial differentiation x stromal/inflammatory	7	0.03626943005181347	74	0.0945945945945946
+COAD_Factor_2	PRAD_Factor_2	goblet/intestinal	basal/AR-low	epithelial differentiation x epithelial differentiation	8	0.041666666666666664	85	0.09411764705882353
+BRCA_Factor_2	PRAD_Factor_3	basal	AR-luminal ERG-neg	epithelial differentiation x epithelial differentiation	9	0.04712041884816754	101	0.0891089108910891
+PRAD_Factor_2	LUAD_Factor_2	basal/AR-low	hepatoid/mucinous	epithelial differentiation x epithelial differentiation	9	0.04712041884816754	101	0.0891089108910891
+COAD_Factor_1	PRAD_Factor_1	inflammatory/secretory	ERG-fusion luminal	epithelial differentiation x stromal/inflammatory	7	0.03626943005181347	79	0.08860759493670886
+BRCA_Factor_4	LUAD_Factor_3	stromal/adipose/immune	TRU/alveolar	epithelial differentiation x stromal/inflammatory	9	0.04712041884816754	104	0.08653846153846154
+BRCA_Factor_3	LUAD_Factor_3	luminal/ER	TRU/alveolar	epithelial differentiation x epithelial differentiation	8	0.041666666666666664	95	0.08421052631578947
+COAD_Factor_2	PRAD_Factor_1	goblet/intestinal	ERG-fusion luminal	epithelial differentiation x epithelial differentiation	6	0.030927835051546393	72	0.08333333333333333
+COAD_Factor_3	LUAD_Factor_3	mesenchymal	TRU/alveolar	epithelial differentiation x stromal/inflammatory	6	0.030927835051546393	74	0.08108108108108109
+BRCA_Factor_2	LUAD_Factor_2	basal	hepatoid/mucinous	epithelial differentiation x epithelial differentiation	9	0.04712041884816754	112	0.08035714285714286
+PRAD_Factor_3	LUAD_Factor_1	AR-luminal ERG-neg	EMT/invasive	epithelial differentiation x stromal/inflammatory	6	0.030927835051546393	76	0.07894736842105263
+BRCA_Factor_4	COAD_Factor_1	stromal/adipose/immune	inflammatory/secretory	stromal/inflammatory x stromal/inflammatory	8	0.041666666666666664	108	0.07407407407407407
+PRAD_Factor_1	LUAD_Factor_2	ERG-fusion luminal	hepatoid/mucinous	epithelial differentiation x epithelial differentiation	6	0.030927835051546393	84	0.07142857142857142
+BRCA_Factor_2	COAD_Factor_2	basal	goblet/intestinal	epithelial differentiation x epithelial differentiation	6	0.030927835051546393	90	0.06666666666666667
+BRCA_Factor_3	LUAD_Factor_1	luminal/ER	EMT/invasive	epithelial differentiation x stromal/inflammatory	7	0.03626943005181347	105	0.06666666666666667
+BRCA_Factor_4	COAD_Factor_4	stromal/adipose/immune	canonical-Wnt	epithelial differentiation x stromal/inflammatory	6	0.030927835051546393	94	0.06382978723404255
+BRCA_Factor_3	COAD_Factor_3	luminal/ER	mesenchymal	epithelial differentiation x stromal/inflammatory	4	0.02040816326530612	64	0.0625
+BRCA_Factor_4	LUAD_Factor_2	stromal/adipose/immune	hepatoid/mucinous	epithelial differentiation x stromal/inflammatory	7	0.03626943005181347	113	0.061946902654867256
+BRCA_Factor_3	COAD_Factor_4	luminal/ER	canonical-Wnt	epithelial differentiation x epithelial differentiation	4	0.02040816326530612	66	0.06060606060606061
+COAD_Factor_3	PRAD_Factor_2	mesenchymal	basal/AR-low	epithelial differentiation x stromal/inflammatory	5	0.02564102564102564	84	0.05952380952380952
+COAD_Factor_2	PRAD_Factor_3	goblet/intestinal	AR-luminal ERG-neg	epithelial differentiation x epithelial differentiation	5	0.02564102564102564	84	0.05952380952380952
+COAD_Factor_2	LUAD_Factor_1	goblet/intestinal	EMT/invasive	epithelial differentiation x stromal/inflammatory	6	0.030927835051546393	102	0.058823529411764705
+PRAD_Factor_1	LUAD_Factor_1	ERG-fusion luminal	EMT/invasive	epithelial differentiation x stromal/inflammatory	5	0.02564102564102564	89	0.056179775280898875
+BRCA_Factor_4	LUAD_Factor_1	stromal/adipose/immune	EMT/invasive	stromal/inflammatory x stromal/inflammatory	6	0.030927835051546393	116	0.05172413793103448
+COAD_Factor_4	LUAD_Factor_1	canonical-Wnt	EMT/invasive	epithelial differentiation x stromal/inflammatory	5	0.02564102564102564	98	0.05102040816326531
+BRCA_Factor_2	COAD_Factor_4	basal	canonical-Wnt	epithelial differentiation x epithelial differentiation	4	0.02040816326530612	79	0.05063291139240506
+COAD_Factor_4	LUAD_Factor_3	canonical-Wnt	TRU/alveolar	epithelial differentiation x epithelial differentiation	5	0.02564102564102564	100	0.05
+COAD_Factor_4	PRAD_Factor_3	canonical-Wnt	AR-luminal ERG-neg	epithelial differentiation x epithelial differentiation	4	0.02040816326530612	80	0.05
+PRAD_Factor_1	LUAD_Factor_3	ERG-fusion luminal	TRU/alveolar	epithelial differentiation x epithelial differentiation	4	0.02040816326530612	87	0.04597701149425287
+COAD_Factor_4	PRAD_Factor_1	canonical-Wnt	ERG-fusion luminal	epithelial differentiation x epithelial differentiation	3	0.015228426395939087	70	0.04285714285714286
+COAD_Factor_3	LUAD_Factor_2	mesenchymal	hepatoid/mucinous	epithelial differentiation x stromal/inflammatory	3	0.015228426395939087	74	0.04054054054054054
+BRCA_Factor_1	COAD_Factor_4	HER2/apocrine	canonical-Wnt	epithelial differentiation x epithelial differentiation	2	0.010101010101010102	76	0.02631578947368421
