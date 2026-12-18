@@ -181,13 +181,6 @@
 
     <div id="proj-out" aria-live="polite"></div>
 
-    <div class="panel-block panelmode">
-      <p class="sub">Panel mode · 136-gene classifier — not available yet</p>
-      <p class="empty" style="margin:0">The repository holds the classifier's coefficients but not the
-         per-gene scaling it was trained with, nor its intercepts — and coefficients alone cannot be
-         applied to new samples. Once those are exported from the notebook, the panel classifier will
-         sit here alongside the projection.</p>
-    </div>
   </section>
 
   <!-- CROSS -->
@@ -217,7 +210,7 @@
   <section id="panel-pipe" class="panel" hidden aria-labelledby="h-pipe">
     <div class="panel-head">
       <h2 id="h-pipe">How the programs were derived</h2>
-      <p>Every cohort went through the same seven steps with no per-cohort tuning. Select a stage
+      <p>Every cohort went through the same seven steps with the same settings; only the 1,500 input genes and the rank were chosen per cohort. Select a stage
          to see what it did, and a cohort to see it with that cohort's numbers.</p>
     </div>
     <div class="filterbar" role="group" aria-label="Cohort">

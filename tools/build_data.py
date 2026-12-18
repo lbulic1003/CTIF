@@ -105,7 +105,7 @@ CLINICAL = {
 }
 
 
-# Variables derived from the same RNA-seq data the programs were factorised from.
+# Variables derived from the same RNA-seq data the programs were factorized from.
 # An association with these is expected rather than independent evidence.
 SAME_ASSAY = {"pam50"}
 
@@ -159,7 +159,7 @@ STAGES = [
      "detail": "At each rank, the expression matrix is factorized repeatedly from different random "
                "starts. How often two patients land in the same cluster across those runs becomes "
                "the consensus matrix, so a program only survives if it keeps reappearing rather "
-               "than falling out of one lucky initialisation."},
+               "than falling out of one lucky initialization."},
     {"id": "rank", "title": "Rank selection",
      "blurb": "stability metrics, with a manual override",
      "detail": "Cophenetic correlation, dispersion and silhouette are computed per rank. All three "
@@ -255,7 +255,7 @@ def build_pipeline(out_dir: Path, nb_dir: Path, dest: Path) -> dict:
 # ---------------------------------------------------------------------------
 # Projector reference data. Calibration constants below come from
 # tools/calibrate_projector.py, run against the committed H and W matrices;
-# rerun it if the factorisation changes.
+# rerun it if the factorization changes.
 # ---------------------------------------------------------------------------
 PROJ_THRESHOLDS = {
     "min_genes": 150,      # below this, worst-case loading error exceeds ~25%: refuse
@@ -332,7 +332,7 @@ def build_map(out_dir: Path, dest: Path) -> dict:
     Composition is each program's share of the patient's total loading, w / sum(w),
     matching the Projector. Raw loadings are the frame notebook 02 defines subtypes
     in (KMeans on W rows; subtype i = factor with the highest mean W), so the largest
-    share always agrees with the dominant-program call. Colour is the consensus
+    share always agrees with the dominant-program call. Color is the consensus
     subtype, so the ~7-12% of patients where it differs from the dominant program
     stay visible. No sample IDs."""
     out = {}

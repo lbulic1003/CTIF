@@ -12,14 +12,14 @@ The results reported in the revised manuscript (npj Systems Biology and Applicat
 
 | Folder | Contents |
 |---|---|
-| `core/` | The analysis: notebooks `00`–`08` and their committed outputs, one folder per cohort plus the cross-cohort results. |
-| `web/` | An interactive web portal for exploring the programmes (see below). |
+| `core/` | The analysis: notebooks `00`–`12` and their committed outputs, one folder per cohort plus the cross-cohort results. |
+| `web/` | An interactive web portal for exploring the programs (see below). |
 | `tools/` | Scripts that rebuild the portal's data from `core/outputs`. |
 | `docs/portal.md` | How the portal is built, deployed and extended. |
 
 ## Web portal
 
-`web/` is a static site for browsing the results, live at [ctif-portal.netlify.app](https://ctif-portal.netlify.app): a programme atlas with gene signatures, Hallmark enrichment, clinical and survival associations and patient maps; gene and gene-set lookup; cross-cancer comparisons; an interactive view of the pipeline; and a projector that scores new expression samples against the programmes in the browser. Uploaded data never leaves the user's machine.
+`web/` is a static site for browsing the results, live at [ctif-portal.netlify.app](https://ctif-portal.netlify.app): a program atlas with gene signatures, Hallmark enrichment, clinical and survival associations and patient maps; gene and gene-set lookup; cross-cancer comparisons; an interactive view of the pipeline; and a projector that scores new expression samples against the programs in the browser. Uploaded data never leaves the user's machine.
 
 Its data are baked directly from `core/outputs` by `tools/build_data.py`, so the portal always reflects the committed analysis. To run it locally:
 

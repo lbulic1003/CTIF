@@ -157,7 +157,7 @@ which is why it works unchanged in light and dark. The open bore at the inlet an
 ellipse at the outlet both tint with their adjacent stage. Circuit traces are one tiled SVG `<pattern>` in user space, so the runs continue
 unbroken across segment joins instead of restarting at each barrel; opacity alone separates an
 inactive barrel from a lit one. The lit section also carries a blurred halo, bright LED bands in
-its two collars, and a faster centreline flow — the dashed flow line animates along the bore and
+its two collars, and a faster centerline flow — the dashed flow line animates along the bore and
 stops under `prefers-reduced-motion`. All of the decoration is hidden under `forced-colors`.
 
 Segments are keyboard reachable with arrow-key traversal, and the rail scrolls the selected ring
@@ -234,7 +234,7 @@ enumerates them and solves each in k-space through the Gram matrix — **exact**
 convergence tolerance. Against `scipy.optimize.nnls` across 123 cases (exact, noisy, gene dropout,
 off-model, sparse and all-zero inputs) the worst loading error is 3 × 10⁻¹⁴.
 
-The comparison with TCGA is legitimate because notebook 02's NMF is unregularised (Frobenius loss,
+The comparison with TCGA is legitimate because notebook 02's NMF is unregularized (Frobenius loss,
 coordinate descent, no `alpha` penalties): at convergence each TCGA loading is itself the NNLS fit
 against *H*, so new samples projected this way share the scale of the TCGA distribution.
 
@@ -269,7 +269,7 @@ missing genes; real missingness may not be random.
 | Reduced coverage | warn below 750 | error rises from ~6% to ~8–12% below half coverage |
 | Mixed call | top/second loading < 1.25× | above 1.25×, dominant calls held at ≥ 98.5% even at 10% coverage and 30% noise; every misassigned call in the 20%-noise sweep had a margin under 1.1× |
 | Batch scale | warn if median total loading is outside 0.80–1.25× TCGA's | TCGA totals vary only 9–14%; log10 input is caught every time, ln input reliably at batch level, and the tool names the likely cause with a one-click rerun |
-| Negative values | refuse if > 1% negative | z-scored or log-ratio data can't be un-centred |
+| Negative values | refuse if > 1% negative | z-scored or log-ratio data can't be un-centered |
 | Ensembl IDs | refuse with a conversion hint | — |
 
 Sample identifiers from uploaded files are always escaped before display.
@@ -281,7 +281,7 @@ matrices live, exported once into `core/outputs/<COHORT>/browser_reference.json`
 
 - **Panel mode** needs the classifier's StandardScaler means and SDs and its intercepts.
   `classifier_gene_panel.tsv` holds only coefficients, which can't be applied to new samples alone.
-- **The tissue-fit check** needs the distribution of fit (uncentred R²) for real TCGA samples
+- **The tissue-fit check** needs the distribution of fit (uncentered R²) for real TCGA samples
   projected onto *H*, so the tool can tell when uploaded samples fit worse than 99% of real tumors —
   its guard against samples from the wrong tissue.
 
@@ -305,7 +305,7 @@ genes). Median TCGA fit R²: BRCA 0.885, COAD 0.905, PRAD 0.926, LUAD 0.872.
 On real data, 60 TCGA samples per cohort uploaded through the Projector gave panel probabilities
 identical to the exported model in Python (to 5 × 10⁻⁷, the CSV's rounding), the same call for every
 sample, and passed every input check. These are training samples, so their agreement with the
-consensus subtypes (95–100%) says the browser reproduces the model, not how well it generalises.
+consensus subtypes (95–100%) says the browser reproduces the model, not how well it generalizes.
 
 Before the real export, the browser side was validated on a synthetic project with the real layout:
 panel probabilities match `predict_proba` to 5 × 10⁻⁷, every call matches, the fit R² matches SciPy,
@@ -336,14 +336,14 @@ Results (7 Dec 2026):
 | PRAD | 92.6% | 93.2% | 0.999 | 90.7% | 96.5% / 90.1% |
 | LUAD | 87.8% | 87.4% | 0.974 | 91.6% | 97.5% / 90.5% |
 
-Held-out agreement equals in-sample agreement, so the projection generalises to new TCGA patients;
+Held-out agreement equals in-sample agreement, so the projection generalizes to new TCGA patients;
 the ~7–12% disagreement is the share of patients whose consensus subtype differs from their largest
 program, which is a property of the subtypes rather than an error of projection. All patients are TCGA:
 this says nothing yet about other platforms or cohorts.
 
 Two small sources of optimism, both inherited from the original analysis rather than added here: the
 consensus subtypes that held-out patients are scored against were derived from all patients, and the
-panel's regularisation strength C was chosen (from three values) by cross-validation on all patients.
+panel's regularization strength C was chosen (from three values) by cross-validation on all patients.
 Neither uses a held-out patient's expression to learn the programs or the panel weights.
 
 **Panel cut-off, now calibrated.** The Projector makes no panel call below a share of panel genes
@@ -391,8 +391,8 @@ programs, that disagreed with the call for 2–13% of patients.)
 
 Each patient sits at the share-weighted average of the program corners. With three programs
 (COAD, PRAD, LUAD) that is an exact ternary plot. With four (BRCA) no flat layout is exact —
-opposite corners cancel, so the centre mixes evenly-split patients with ones split between two
-opposite programs — and the caption says so. Dots are coloured by consensus subtype, not by
+opposite corners cancel, so the center mixes evenly-split patients with ones split between two
+opposite programs — and the caption says so. Dots are colored by consensus subtype, not by
 largest program, so the 6–12% of patients where those differ stay visible. `map.json` holds
 compositions and subtype indices only; no sample IDs. Uploaded samples are drawn as rings
 (first 500) with per-sample tooltips.

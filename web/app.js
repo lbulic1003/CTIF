@@ -1478,7 +1478,6 @@ async function loadProj() {
 
 function syncProjPanelNote() {
   if (!PROJ) return;
-  $(".panelmode").hidden = Object.values(PROJ.cohorts).every(c => c.panel);
   if (PROJ.accuracy && !$("#proj-acc")) { const b = accuracyBlock(); if (b) $("#proj-out").after(b); }
 }
 
@@ -1686,7 +1685,7 @@ async function runProjection(text, opts = {}) {
 
   if (prof.neg > 0.01) {
     checks.push({ s: "fail", t: "Negative values",
-      d: `${(prof.neg * 100).toFixed(1)}% of values are negative — this looks like z-scored or log-ratio data. Projection needs non-negative expression on an absolute scale; it can't undo centring.` });
+      d: `${(prof.neg * 100).toFixed(1)}% of values are negative — this looks like z-scored or log-ratio data. Projection needs non-negative expression on an absolute scale; it can't undo centering.` });
     renderProjChecks(checks); return;
   }
   if (prof.p99 > 30 && !projScaleChosen) {
@@ -1785,8 +1784,8 @@ async function runProjection(text, opts = {}) {
       let cause = "", fix = null;
       if (scale === "log2" && ratio > 0.62 && ratio < 0.77) { cause = " That's the ratio expected if the data are natural-log rather than log2."; fix = "ln"; }
       else if (scale === "log2" && ratio > 0.24 && ratio < 0.36) { cause = " That's the ratio expected if the data are log10 rather than log2."; fix = "log10"; }
-      else cause = ratio < 1 ? " Values run lower than TCGA's — a different normalisation (TPM rather than RSEM counts, say) or log base would do this."
-                             : " Values run higher than TCGA's — check the normalisation and the log base.";
+      else cause = ratio < 1 ? " Values run lower than TCGA's — a different normalization (TPM rather than RSEM counts, say) or log base would do this."
+                             : " Values run higher than TCGA's — check the normalization and the log base.";
       checks.push({ s: "warn", t: "Batch scale differs from TCGA",
         d: `The median total loading is ${ratio.toFixed(2)}× the TCGA median.${cause} Percentiles below assume the TCGA scale, so treat them with caution.`, fix });
     } else {
